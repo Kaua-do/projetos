@@ -8,6 +8,7 @@ import { mostrarMensagemErro, apagarMensagemErro, limparValueElemento, ocultarEl
 import { tarefas, obterTarefa, alternarModoSelecao, adicionarIdTarefaSelecionada, zerarIdsSelecao, estadoModoSelecao, tarefasSelecionadasIds, definirTarefasNaoDeletadas, obterTarefasNaoDeletadas} from "../estado/tarefasState.js";
 import { filtrarTarefas } from "../utils/ordenacao.js";
 import { inicializarUsuario } from "../servicos/perfilService.js";
+import { iniciarControleSessao } from "../servicos/sessaoTimer.js"
 
 iniciar()
 
@@ -29,7 +30,9 @@ async function iniciar() {
             return
         }
 
-        const usuario = await inicializarUsuario(session)
+        iniciarControleSessao()
+
+        const usuario = await inicializarUsuario()
 
         mostrarPerfil(usuario.nome)
 
@@ -77,7 +80,6 @@ function atualizarCarregamentoApagarMultiplo(modal, atual, ids) {
     const total = ids.length
     const porcentagem = ((atual / total) * 100).toFixed(0) + '%'
     SpanPorcentagem.textContent = porcentagem
-    console.log(SpanPorcentagem)
     const carregado = document.createElement('div')
     carregado.classList.add('carregado')
     carregado.style.backgroundColor = 'rgba(2, 179, 2, 0.87)'
@@ -271,7 +273,7 @@ async function apagarMultiplasTarefas(modal, elemento, ids) {
     const cancelar = modal.querySelector('.cancelar')
 
     cancelar.disabled = true
-    console.log(cancelar)
+    
     const carregamento = modal.querySelector('.carregamento')
 
     const barraCarregamento = carregamento.querySelector('.divbarracarregamento')
@@ -763,7 +765,7 @@ async function tentarSalvarTarefa(id, divConteudo, divElementos) {
                 divIntermediaria.classList.remove('prazovencidodiv', 'concluido')
             }
             
-            if (prazo <= hoje && checkbox.checked) {
+            if (checkbox.checked) {
                 iconPrazo.classList.remove('fa-regular', 'fa-clock', 'icon')
                 iconPrazo.classList.add('fa-regular', 'fa-circle-check')
                 divIntermediaria.classList.add('concluido')

@@ -1,35 +1,13 @@
-import { supabaseClient } from "../config/supabase.js";
 import { traduzirErro } from "../erros/tratamentoErro.js";
+import { requisicaoApi } from "./http.js";
 
-async function obterPerfilApi(usuarioId) {
-    const {data, error} = await supabaseClient
-    .from('perfis')
-    .select('*')
-    .eq('id', usuarioId)
-    .maybeSingle()
-
-    if (error) {
-        throw traduzirErro(error, 'api')
+async function obterPerfilApi() {
+    try {
+        return await requisicaoApi('/usuarios/me')
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
     }
-
-    return data
 }
 
-async function criarPerfilApi(nome) {
-    const {data, error} = await supabaseClient
-    .from('perfis')
-    .insert({
-        nome: nome
-    })
-    .select()
-    .single()
-
-    if (error) {
-        throw traduzirErro(error, 'api')
-    }
-
-    return data
-}
-
-export {obterPerfilApi, criarPerfilApi}
+export {obterPerfilApi}
 

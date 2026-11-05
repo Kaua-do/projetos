@@ -1,54 +1,133 @@
-import { supabaseClient } from "../config/supabase.js"; 
-import { traduzirErro } from "../erros/tratamentoErro.js"; 
+import { traduzirErro } from "../erros/tratamentoErro.js"
+import { requisicaoApi } from "./http.js"
+
+function converterTarefa(tarefa) {
+    return {
+        id: tarefa.id,
+        titulo: tarefa.titulo,
+        descricao: tarefa.descricao,
+        prioridade: tarefa.prioridade,
+        status: tarefa.status === 'concluida',
+        dtCriacao: tarefa.criado_em,
+        data: tarefa.data_prazo,
+        dtConclusao: tarefa.data_conclusao,
+        categoria: tarefa.categoria
+    }
+}
+
+function converterDadosTarefa(tarefa) {
+    const dados = {}
+
+    if ('titulo' in tarefa) dados.titulo = tarefa.titulo
+    if ('descricao' in tarefa) dados.descricao = tarefa.descricao
+    if ('prioridade' in tarefa) dados.prioridade = tarefa.prioridade
+    if ('data' in tarefa) dados.data_prazo = tarefa.data
+    if ('categoria_id' in tarefa) dados.categoria_id = tarefa.categoria_id
+
+    return dados
+}
 
 async function obterTarefasApi() {
-    const {data, error} = await supabaseClient
-    .from('tarefas')
-    .select('*')
+    try {
+        const tarefas = []
+        let offset = 0
+        const limite = 100
 
-    if (error) {
-        throw traduzirErro(error, 'api')
+        while (true) {
+            const pagina = await requisicaoApi(
+                `/tarefas/?limit=${limite}&offset=${offset}`
+            )
+
+            tarefas.push(...pagina)
+
+            if (pagina.length < limite) {
+                break
+            }
+
+            offset += limite
+        }
+
+        return tarefas.map(converterTarefa)
+
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
     }
-
-    return data
 }
 
 async function criarTarefaApi(tarefaNova) {
-    const {data, error} = await supabaseClient
-    .from('tarefas')
-    .insert(tarefaNova)
-    .select()
-    
-    if (error) {
-        throw traduzirErro(error, 'api')
-    }
+    try {
+        const dados = {
+            ...converterDadosTarefa(tarefaNova)
+        }
 
-    return data[0]
+        const tarefa = await requisicaoApi('/tarefas/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        })
+
+        return converterTarefa(tarefa)
+
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
+    }
 }
 
 async function deletarTarefaApi(id) {
-    const {error} = await supabaseClient
-    .from('tarefas')
-    .delete()
-    .eq('id', id)
+    try {
+        await requisicaoApi(`/tarefas/${id}`, {
+            method: 'DELETE'
+        })
 
-    if (error) {
-        throw traduzirErro(error, 'api')
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
     }
 }
 
 async function editarTarefaApi(id, tarefa) {
-    const {data, error} = await supabaseClient
-    .from('tarefas')
-    .update(tarefa)
-    .eq('id', id)
-    .select()
+    try {
+        const dados = converterDadosTarefa(tarefa)
 
-    if (error) {
-        throw traduzirErro(error, 'api')
+        const tarefaAtualizada = await requisicaoApi(`/tarefas/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        })
+
+        return converterTarefa(tarefaAtualizada)
+
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
     }
-
-    return data[0]
 }
 
-export {obterTarefasApi, criarTarefaApi, deletarTarefaApi, editarTarefaApi}
+async function alterarStatusTarefaApi(id, status) {
+    try {
+        const tarefaAtualizada = await requisicaoApi(`/tarefas/${id}/status`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                status: status ? 'concluida' : 'pendente'
+            })
+        })
+
+        return converterTarefa(tarefaAtualizada)
+
+    } catch (erro) {
+        throw traduzirErro(erro, 'api')
+    }
+}
+
+export {
+    obterTarefasApi,
+    criarTarefaApi,
+    deletarTarefaApi,
+    editarTarefaApi,
+    alterarStatusTarefaApi
+}

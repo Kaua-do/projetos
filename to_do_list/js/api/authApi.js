@@ -1,73 +1,89 @@
-import { traduzirErro } from "../erros/tratamentoErro.js" 
-import { supabaseClient } from "../config/supabase.js"
+import { traduzirErro } from "../erros/tratamentoErro.js"
+import { requisicaoApi } from "./http.js"
+import { definirToken, obterToken, removerToken } from "../estado/tokenstate.js"
 
 async function cadastrarUsuarioApi(email, senha, nome) {
-    const {data, error} = await supabaseClient
-    .auth
-    .signUp({
-        email,
-        password: senha,
-        options: {
-            data: {
-                nome
-            }
-        }
-    })
-    
-    if (error) {
-        throw traduzirErro(error, 'auth')
+    try {
+        await requisicaoApi('/auth/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                nome,
+                email,
+                senha
+            })
+        })
+    } catch (erro) {
+        throw traduzirErro(erro, 'auth')
     }
 }
 
 async function entrarUsuarioApi(email, senha) {
-    const {data, error} = await supabaseClient
-    .auth
-    .signInWithPassword({
-        email,
-        password: senha
-    })
-    
-    if (error) {
-        throw traduzirErro(error, 'auth')
-    }
+    try {
+        const formulario = new URLSearchParams()
 
-    return data.session
+        formulario.append('username', email)
+        formulario.append('password', senha)
+
+        const dados = await requisicaoApi('/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: formulario
+        })
+
+        definirToken(dados.access_token)
+
+        return dados
+    } catch (erro) {
+        throw traduzirErro(erro, 'auth')
+    }
 }
 
 async function sairUsuarioApi() {
-    const {error} = await supabaseClient
-    .auth
-    .signOut()
-
-    if (error) {
-        throw traduzirErro(error, 'auth')
-    }
+    removerToken()
 }
 
 async function obterUsuarioLogadoApi() {
-    const {data, error} = await supabaseClient
-    .auth
-    .getUser()
-
-    if (error) {
-        throw traduzirErro(error, 'auth')
+    try {
+        return await requisicaoApi('/usuarios/me')
+    } catch (erro) {
+        throw traduzirErro(erro, 'auth')
     }
-
-    return data.user
 }
 
 async function verificarSessionApi() {
-    const {data, error} = await supabaseClient
-    .auth
-    .getSession()
-
-    if (error) {
-        throw traduzirErro(error, 'auth')
-    }
+    const token = obterToken()
     
-    return data.session
+    if (!token) {
+        return null
+    }
+
+    try {
+        const usuario = await obterUsuarioLogadoApi()
+
+        return {
+            access_token: token,
+            token_type: 'bearer',
+            user: usuario
+        }
+    } catch (erro) {
+        if (erro.status === 401) {
+            removerToken()
+            return null
+        }
+
+        throw erro
+    }
 }
 
 export {
-    cadastrarUsuarioApi, entrarUsuarioApi, sairUsuarioApi,obterUsuarioLogadoApi, verificarSessionApi
+    cadastrarUsuarioApi,
+    entrarUsuarioApi,
+    sairUsuarioApi,
+    obterUsuarioLogadoApi,
+    verificarSessionApi
 }

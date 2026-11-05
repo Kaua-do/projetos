@@ -444,7 +444,7 @@ function criarTarefaElemento(tarefa) {
             iconPrazo.classList.add('fa-regular', 'fa-clock', 'icon')
         }
 
-        if (prazo <= hoje && tarefa.status) {
+        if (tarefa.status) {
             iconPrazo.classList.remove('fa-regular', 'fa-clock', 'icon')
             iconPrazo.classList.add('fa-regular', 'fa-circle-check')
             divIntermediariaData.classList.add('concluido')

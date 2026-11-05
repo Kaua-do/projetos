@@ -4,6 +4,13 @@ import { tratarErro } from "../erros/tratamentoErro.js";
 import { mostrarMensagemErro, apagarMensagemErro, ocultarElemento, desocultarElemento, adicionarAnimacaoErro, removerAnimacaoErro, alterarEstadoBotao } from "../dom/domUtils.js";
 import { validarSenha, validarNome, validarCampoEmailLogin, validarCampoSenhaLogin } from "../validacao/validacao.js";
 
+if (sessionStorage.getItem("sessaoExpirada") === "true") {
+    domAuth.mensagemErroLogin.textContent =
+        "Sua sessão expirou. Faça login novamente."
+
+    sessionStorage.removeItem("sessaoExpirada")
+}
+
 document.addEventListener('click', (evento) => {
     const elemento = evento.target
     const divElementos = elemento.closest('.elementos')
@@ -239,6 +246,8 @@ domAuth.btEntrar.addEventListener('click', async () => {
         await entrarUsuarioService(email, senha)
 
         apagarMensagemErro(domAuth.mensagemErroLogin)
+        
+        window.location.href = './perfil.html'
     } catch (erro) {
         mostrarMensagemErro(domAuth.mensagemErroLogin, tratarErro(erro))
     } finally {

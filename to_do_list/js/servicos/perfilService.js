@@ -1,24 +1,12 @@
-import { obterPerfilApi, criarPerfilApi } from "../api/perfilApi.js"
+import { obterPerfilApi } from "../api/perfilApi.js"
 import { definirUsuarioAtual } from "../estado/usuarioState.js"
 
-async function garantirPerfil(usuario) {
-    let perfil = await obterPerfilApi(usuario.id)
-
-    if (!perfil) {
-        perfil = await criarPerfilApi(
-            usuario.user_metadata.nome
-        )
-    }
-
-    return perfil
-}
-
 async function inicializarUsuario(session) {
-    const perfil = await garantirPerfil(session.user)
+    const perfil = await obterPerfilApi()
 
     const usuario = {
-        id: session.user.id,
-        email: session.user.email,
+        id: perfil.id,
+        email: perfil.email,
         nome: perfil.nome
     }
 
@@ -27,4 +15,4 @@ async function inicializarUsuario(session) {
     return usuario
 }
 
-export {garantirPerfil, inicializarUsuario}
+export {inicializarUsuario}

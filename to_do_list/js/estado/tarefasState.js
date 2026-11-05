@@ -25,7 +25,7 @@ function estadoModoSelecao() {
 }
 
 function tarefasSelecionadasIds() {
-    return idsTarefasSelecionadas
+    return new Set(idsTarefasSelecionadas)
 }
 
 function definirTarefasNaoDeletadas(tarefas) {

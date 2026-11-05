@@ -1,3 +1,4 @@
+
 import { criarModeloErro, identificarErroDeRede } from "./erro.js"
 
 function traduzirErro(erro, tipo) {
@@ -15,70 +16,52 @@ function traduzirErro(erro, tipo) {
 
         case 'api':
 
-            switch (erro.code) {
+            switch (erro.status) {
 
-                case '42501': 
+                case 400:
+                    return criarModeloErro('Requisição inválida', 'api', 'requisicao_invalida')
+
+                case 401:
+                    return criarModeloErro('Não autenticado', 'api', 'nao_autenticado')
+
+                case 403:
                     return criarModeloErro('Permissão', 'api', 'permissao')
 
-                case '23505': 
-                    return criarModeloErro('Duplicata', 'api', 'duplicada')
+                case 404:
+                    return criarModeloErro('Recurso inexistente', 'api', 'recurso_inexistente')
 
-                case '23503': 
-                    return criarModeloErro('Relação', 'api', 'relacao')
+                case 409:
+                    return criarModeloErro('Conflito', 'api', 'conflito')
 
-                case '23502':
-                    return criarModeloErro('Campo obrigatório', 'api', 'campo_obrigatorio') 
+                case 422:
+                    return criarModeloErro('Dados inválidos', 'api', 'dados_invalidos')
 
-                case '23514': 
-                    return criarModeloErro('Violação de regra CHECK', 'api', 'violacao_de_regra_check')
-
-                case '404':
-                    return criarModeloErro('Tabela inexistente', 'api', 'tabela_inexistente') 
-
-                case '42703':
-                    return criarModeloErro('Coluna inexistente', 'api', 'coluna_inexistente') 
-
-                case 'PGRST205':
-                    return criarModeloErro('Tabela inexistente', 'api', 'tabela_inexistente') 
-
-                case 'PGRST116':
-                    return criarModeloErro('Resultado inválido', 'api', 'resultado_invalido') 
+                case 500:
+                    return criarModeloErro('Erro interno', 'api', 'erro_interno')
 
                 default:
-                    return criarModeloErro('Erro desconhecido', 'api', 'desconhecido')  
+                    return criarModeloErro('Erro desconhecido', 'api', 'desconhecido')
             }
 
-        case 'auth': 
-                
-            switch (erro.code) {
+        case 'auth':
 
-                case 'invalid_credentials':
+            switch (erro.status) {
+
+                case 400:
+                    return criarModeloErro('Email já cadastrado', 'auth', 'email_ja_cadastrado')
+
+                case 401:
                     return criarModeloErro('Credenciais incorretas', 'auth', 'email_ou_senha_incorretos')
-                
-                case 'email_exists':
-                    return criarModeloErro('Email já cadastrado', 'auth', 'email_já_cadastrado') 
 
-                case 'email_not_confirmed':
-                    return criarModeloErro('Email não confirmado', 'auth', 'email_ainda_não_confirmado') 
-
-                case 'weak_password':
-                    return criarModeloErro('Senha inválida', 'auth', 'senha_não_atende_aos_requisitos') 
-
-                case 'validation_failed':
-                    return criarModeloErro('Dados enviados inválidos', 'auth', 'dados_enviados_inválidos') 
-
-                case 'too_many_requests':
-                    return criarModeloErro('Muitas tentativas', 'auth', 'muitas_tentativas') 
-
-                case 'unexpected_failure':
-                    return criarModeloErro('Falha inesperada no auth', 'auth', 'falha_inesperada_no_auth') 
+                case 422:
+                    return criarModeloErro('Dados enviados inválidos', 'auth', 'dados_invalidos')
 
                 default:
-                    return criarModeloErro('Desconhecido', 'auth', 'desconhecido') 
+                    return criarModeloErro('Erro desconhecido', 'auth', 'desconhecido')
             }
 
         default:
-            return criarModeloErro('Desconhecido', 'desconhecido', 'desconhecido') 
+            return criarModeloErro('Desconhecido', 'desconhecido', 'desconhecido')
     }
 }
 
@@ -89,121 +72,75 @@ function tratarErro(erro) {
     switch (erro.tipo) {
 
         case 'rede':
-
-            switch (erro.codigo) {
-
-                case 'falha_conexao':
-                    return 'Não foi possível conectar ao servidor.'
-                    
-
-                default:
-                    return 'Não foi possível se comunicar com o servidor.'
-                
-            }
+            return 'Não foi possível conectar ao servidor.'
 
         case 'api':
 
             switch (erro.codigo) {
 
-                case 'permissao': 
+                case 'permissao':
                     return 'Você não tem permissão para realizar esta operação.'
-                
 
-                case 'duplicada':
-                    return 'Esse registro já existe.'
-                
+                case 'nao_autenticado':
+                    return 'Sua sessão expirou. Faça login novamente.'
 
-                case 'relacao': 
-                    return 'Não foi possível concluir a operação porque os dados relacionados são inválidos.'
-                
+                case 'recurso_inexistente':
+                    return 'O recurso solicitado não foi encontrado.'
 
-                case 'campo_obrigatorio': 
-                    return 'Este campo não pode estar vazio.'
-                
+                case 'conflito':
+                    return 'Não foi possível concluir a operação devido a um conflito.'
 
-                case 'tabela_inexistente': 
-                    return 'O servidor não encontrou a estrutura de dados necessária.'
-                
+                case 'requisicao_invalida':
+                case 'dados_invalidos':
+                    return 'Os dados enviados são inválidos.'
 
-                case 'coluna_inexistente': 
-                    return 'O servidor não encontrou a estrutura de dados necessária.'
-                
+                case 'erro_interno':
+                    return 'Ocorreu um erro interno no servidor.'
 
-                case 'resultado_invalido': 
-                    return 'Resposta da API não corresponde ao resultado esperado.'
-                     
-
-                default: 
+                default:
                     return 'Ocorreu um erro no servidor.'
-                
             }
 
         case 'validacao':
 
             switch (erro.codigo) {
 
-                case 'titulo_vazio': 
+                case 'titulo_vazio':
                     return 'O título não pode estar vazio.'
-                
 
                 case 'limite_caracteres':
                     return 'Esse campo só pode ter até 20 caracteres.'
-                
 
                 case 'minimo_caracteres':
                     return 'Esse campo deve ter no mínimo 3 caracteres.'
-                
 
                 case 'limite_caracteres_texto':
                     return 'O texto só pode ter até 200 caracteres.'
-                
 
-                default: 
+                default:
                     return 'Dados inválidos.'
-                    
             }
 
-        case 'auth': 
-            
+        case 'auth':
+
             switch (erro.codigo) {
-                
-                case 'email_ou_senha_incorretos': 
+
+                case 'email_ou_senha_incorretos':
                     return 'Email ou senha incorretos.'
-                
 
-                case 'email_já_cadastrado': 
+                case 'email_ja_cadastrado':
                     return 'Email já cadastrado.'
-                
 
-                case 'email_ainda_não_confirmado': 
-                    return 'Email ainda não confirmado.'
-                
-
-                case 'senha_não_atende_aos_requisitos': 
-                    return 'Senha não atende aos requisitos.'
-                
-
-                case 'dados_enviados_inválidos': 
+                case 'dados_invalidos':
                     return 'Email ou senha inválidos.'
-                
-
-                case 'muitas_tentativas': 
-                    return 'Muitas tentativas.'
-                
-
-                case 'falha_inesperada_no_auth': 
-                    return 'Ocorreu um erro de autenticação.'
-                
 
                 default:
                     return 'Ocorreu um erro de autenticação.'
-                
             }
 
         default:
             return 'Erro desconhecido.'
-        
     }
 }
 
-export {traduzirErro, tratarErro}
+export { traduzirErro, tratarErro }

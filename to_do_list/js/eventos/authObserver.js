@@ -1,18 +1,21 @@
-import { supabaseClient } from "../config/supabase.js";
+import { verificarSessionApi } from "../api/authApi.js"
 
-supabaseClient.auth.onAuthStateChange(async (evento, session) => {
-    if (evento === "SIGNED_IN" || evento === 'INITIAL_SESSION' && session) {
+async function verificarUsuarioAutenticado() {
+    const estaNaPaginaLogin = window.location.pathname.endsWith('login.html')
 
-        if (!window.location.pathname.includes('perfil.html')) {
-            window.location.href = './perfil.html'
-        }
-
+    if (!estaNaPaginaLogin) {
         return
     }
 
-    if (evento === 'SIGNED_OUT') {
-        if (!window.location.pathname.includes('login.html')) {
-            window.location.href = './login.html'
-        }  
+    try {
+        const session = await verificarSessionApi()
+
+        if (session) {
+            window.location.href = './perfil.html'
+        }
+    } catch (erro) {
+        console.error('Erro ao verificar autenticação:', erro)
     }
-})
+}
+
+verificarUsuarioAutenticado()

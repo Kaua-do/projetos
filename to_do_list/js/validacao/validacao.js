@@ -27,6 +27,10 @@ function validarTexto(textoRecebido) {
 }
 
 function validarSenha(senha, confirmarSenha) {
+    if (senha.length < 6) {
+        return 'A senha deve ter pelo menos 6 caracteres.'
+    }
+    
     if (senha !== confirmarSenha) {
         return 'As senhas não se correspondem.'
     }
