@@ -5,42 +5,66 @@ import { useUsuario } from "./useUsuario"
 import { requisicaoAPI } from "../services/api"
 
 export function TarefasProvider({children}) {
-    const [tarefasErro, setTarefasErro] = useState("")
+    const [tarefasCarregamentoErro, setTarefasCarregamentoErro] = useState("")
 
-    const {token} = useUsuario()
+    const {token, sessaoRef} = useUsuario()
 
     const [tarefas, dispatch] = useReducer(
         tarefasReducer,
         []
     )
 
-    const [filtro, setFiltro] = useState("todas")
-
     useEffect(() => {
-        token ? carregarTarefas() : null
+        let ativo = true
+        const controller = new AbortController()
+
+        async function carregarTarefas() {
+            if (!token) {
+                dispatch({ type: "LIMPAR_TAREFAS" })
+                setTarefasCarregamentoErro("")
+                return
+            }
+
+            dispatch({ type: "LIMPAR_TAREFAS" })
+            setTarefasCarregamentoErro("")
+
+            const sessaoAtual = sessaoRef.current
+
+            try {
+                const dados = await requisicaoAPI({
+                    endpoint: "/tarefas/",
+                    metodo: "GET",
+                    token,
+                    signal: controller.signal
+                })
+
+                if (ativo && sessaoAtual === sessaoRef.current) {
+                    dispatch({
+                        type: "CARREGAR_TAREFAS",
+                        tarefas: dados
+                    })
+                }
+            } catch (erro) {
+                if (
+                    ativo &&
+                    sessaoAtual === sessaoRef.current &&
+                    erro.name !== "AbortError"
+                ) {
+                    setTarefasCarregamentoErro(erro.message)
+                }
+            }
+        }
+
+        carregarTarefas()
+
+        return () => {
+            ativo = false
+            controller.abort()
+        }
     }, [token])
 
-    async function carregarTarefas() {
-        setTarefasErro("")
-
-        try {
-            const dados = await requisicaoAPI({
-                endpoint: "/tarefas/",
-                metodo: "GET",
-                token
-            })
-
-            dispatch({
-                type: "CARREGAR_TAREFAS",
-                tarefas: dados
-            })
-        } catch (erro) {
-            setTarefasErro(erro.message)
-        }
-    }
-
     async function adicionarTarefa(dados) {
-        setTarefasErro("")
+        const sessaoAtual = sessaoRef.current
 
         try {
             const novaTarefa = await requisicaoAPI({
@@ -50,19 +74,40 @@ export function TarefasProvider({children}) {
                 dados
             })
 
+            if (sessaoAtual !== sessaoRef.current) {
+                return {
+                    sucesso: false,
+                    erro: "A sessão foi alterada."
+                }
+            }
+
             dispatch({
                 type: "ADICIONAR_TAREFA",
                 tarefa: novaTarefa
             })
 
-            return true
+            return {
+                sucesso: true
+            }
 
         } catch (erro) {
-            setTarefasErro(erro.message)
+            return {
+                sucesso: false,
+                erro: erro.message
+            }
         }
     }
 
     async function excluirTarefa(id) {
+        if (id === "9e94b1c9-1842-4a89-8b69-db713238ba41") {
+            return {
+                sucesso: false,
+                erro: 'Testando erro exclusão'
+            }
+        }
+
+        const sessaoAtual = sessaoRef.current
+
         try {
             await requisicaoAPI({
                 endpoint: `/tarefas/${id}`,
@@ -70,21 +115,40 @@ export function TarefasProvider({children}) {
                 token
             })
 
+            if (sessaoAtual !== sessaoRef.current) {
+                return {
+                    sucesso: false,
+                    erro: "A sessão foi alterada."
+                }
+            }
+
             dispatch({
                 type: "EXCLUIR_TAREFA",
                 id
             })
+
+            return {
+                sucesso: true
+            }
         } catch (erro) {
-            setTarefasErro(erro.message)
+            return {
+                sucesso: false,
+                erro: erro.message
+            }
         }
     }
 
     async function alternarConclusao(id) {
         const tarefa = tarefas.find(tarefa => tarefa.id === id)
 
-        if (!tarefa) return
+        if (!tarefa) return {
+            sucesso: false,
+            erro: "Tarefa não encontrada."
+        }
 
         const novoStatus = tarefa.status === "concluida" ? "pendente" : "concluida"
+
+        const sessaoAtual = sessaoRef.current
 
         try {
             const dados = await requisicaoAPI({
@@ -96,16 +160,32 @@ export function TarefasProvider({children}) {
                 token
             })
 
+            if (sessaoAtual !== sessaoRef.current) {
+                return {
+                    sucesso: false,
+                    erro: "A sessão foi alterada."
+                }
+            }
+
             dispatch({
                 type: "ALTERNAR_CONCLUSAO",
                 tarefa: dados
             })
+
+            return {
+                sucesso: true
+            }
         } catch (erro) {
-            setTarefasErro(erro.message)
+            return {
+                sucesso: false,
+                erro: erro.message
+            }
         }
     }
 
     async function salvarTarefa(id, campo, novoValor) {
+        const sessaoAtual = sessaoRef.current
+
         try {
             const dados = await requisicaoAPI({
                 endpoint: `/tarefas/${id}`,
@@ -116,16 +196,32 @@ export function TarefasProvider({children}) {
                 token
             })
 
+            if (sessaoAtual !== sessaoRef.current) {
+                return {
+                    sucesso: false,
+                    erro: "A sessão foi alterada."
+                }
+            }
+
             dispatch({
                 type: "SALVAR_TAREFA",
                 tarefa: dados
             })
+
+            return {
+                sucesso: true
+            }
         } catch (erro) {    
-            setTarefasErro(erro.message)
+            return {
+                sucesso: false,
+                erro: erro.message
+            }
         }
     }
 
     async function alterarPrioridade(id, novaPrioridade) {
+        const sessaoAtual = sessaoRef.current
+
         try {
             const dados = await requisicaoAPI({
                 endpoint: `/tarefas/${id}`,
@@ -136,17 +232,31 @@ export function TarefasProvider({children}) {
                 token
             })
 
+            if (sessaoAtual !== sessaoRef.current) {
+                return {
+                    sucesso: false,
+                    erro: "A sessão foi alterada."
+                }
+            }
+
             dispatch({
                 type: "ALTERAR_PRIORIDADE",
                 tarefa: dados
             })
+
+            return {
+                sucesso: true
+            }
         } catch (erro) {
-            setTarefasErro(erro.message)
+            return {
+                sucesso: false,
+                erro: erro.message
+            }
         }
     }
 
     return (
-        <TarefasContext.Provider value={{ tarefas, filtro, setFiltro, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, tarefasErro, alterarPrioridade }}>
+        <TarefasContext.Provider value={{ tarefas, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, dispatch}}>
             {children}
         </TarefasContext.Provider>
     )

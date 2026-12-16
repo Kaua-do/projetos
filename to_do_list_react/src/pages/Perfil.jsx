@@ -1,8 +1,7 @@
 import { useUsuario } from "../context/useUsuario";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 export function Perfil() {
-   const {usuario, setUsuario, Logout} = useUsuario() 
+   const {usuario, avisoExpiracao, Logout} = useUsuario() 
    
    return (
       <div id="perfil">
@@ -13,12 +12,15 @@ export function Perfil() {
                     <span className="perfiltexto">{usuario.nome}</span>
                     <span className="msg">Seja bem vindo!</span>
                 </div>
-                <button id="logout"><i className="fa-solid fa-arrow-right-from-bracket"></i></button>
+                <button id="logout" onClick={Logout}>Sair</button>
             </div>
         </div>
+    
         <div className="div-mensagem-erro">
-            <p id="avisoSessao" className="oculto"><i className="fa-regular fa-clock"></i> Sua sessão expirará em 5 minutos. Salve suas alterações e faça login novamente quando necessário.</p>
-            <p id="msglogout" className="oculto erro"></p>
+            {avisoExpiracao && (
+                <p className="avisoSessao">Sua sessão está prestes a expirar. Salve seu trabalho e faça login novamente.</p>
+            )}
+            <p id="msglogout" className="erro"></p>
         </div>
     </div>
   )

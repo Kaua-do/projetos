@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom"
 import { useState } from "react"
 
 export function PaginaLogin() {
-    const { usuario, CadastrarUsuario, Login, cadastroErro, setCadastroErro, loginErro, setLoginErro, cadastroSucesso, setCadastroSucesso} = useUsuario()
+    const { CadastrarUsuario, Login, cadastroErro, setCadastroErro, loginErro, setLoginErro, cadastroSucesso, sessaoExpirada } = useUsuario()
     const navegar = useNavigate()
 
-    async function fazerLogin() {
+    async function fazerLogin(evento) {
+        evento.preventDefault()
+
         if (emailLog.trim() === "" || senhaLog === "") {
             setLoginErro("Digite o Email e a Senha.")
             return
@@ -27,7 +29,9 @@ export function PaginaLogin() {
         }
     }
 
-    async function fazerCadastro() {
+    async function fazerCadastro(evento) {
+        evento.preventDefault()
+
         if (emailCad.trim() === "" || senhaCad === "") {
             setCadastroErro("Preencha os campos.")
             return
@@ -60,6 +64,7 @@ export function PaginaLogin() {
                 setSenhaCad("") 
                 setSenhaCadConfirm("")
             }
+
         } finally {
             setCadastroCarregando(false)  
         } 
@@ -81,43 +86,49 @@ export function PaginaLogin() {
     return (
         <div>
             <p>Cadastro</p>
-            <input type="text" maxLength={9} placeholder="Nome" value={nome} onChange={(evento) => {
-                setNome(evento.target.value)
-                setErroNome("")
-            }}/>
-            {erroNome ? <p>{erroNome}</p> : null}
-            <input type="email" value={emailCad} onChange={(evento) => {
-                    setEmailCad(evento.target.value)
-                    setCadastroErro("")
-                }
-            }placeholder="Email"/>
-            <input type="password" minLength={6} maxLength={100} value={senhaCad} onChange={(evento) => {
-                    setSenhaCad(evento.target.value)  
-                    setCadastroErro("")
-                }
-            }placeholder="Senha"/>
-            <input type="password" minLength={6} maxLength={100} value={senhaCadConfirm} onChange={(evento) => {
-                    setSenhaCadConfirm(evento.target.value)  
-                    setCadastroErro("")
-                }
-            }placeholder="Confirmar senha"/>
-            {cadastroErro? <p>{cadastroErro}</p> : null}
-            {cadastroSucesso ? <p>{cadastroSucesso}</p> : null}
-            <button onClick={fazerCadastro} disabled={cadastroCarregando}>{cadastroCarregando ? "Cadastrando..." : "Cadastrar"}</button>
+            <form onSubmit={fazerCadastro}>
+                <input type="text" required maxLength={9} placeholder="Nome" value={nome} onChange={(evento) => {
+                    setNome(evento.target.value)
+                    setErroNome("")
+                }}/>
+                {erroNome ? <p>{erroNome}</p> : null}
+                <input type="email" required value={emailCad} onChange={(evento) => {
+                        setEmailCad(evento.target.value)
+                        setCadastroErro("")
+                    }
+                }placeholder="Email"/>
+                <input type="password" required minLength={6} maxLength={100} value={senhaCad} onChange={(evento) => {
+                        setSenhaCad(evento.target.value)
+                        setCadastroErro("")
+                    }
+                }placeholder="Senha"/>
+                <input type="password" minLength={6} maxLength={100} value={senhaCadConfirm} onChange={(evento) => {
+                        setSenhaCadConfirm(evento.target.value)
+                        setCadastroErro("")
+                    }
+                }placeholder="Confirmar senha"/>
+                {cadastroErro? <p>{cadastroErro}</p> : null}
+                {cadastroSucesso ? <p>{cadastroSucesso}</p> : null}
+                <button type="submit" disabled={cadastroCarregando}>{cadastroCarregando ? "Cadastrando..." : "Cadastrar"}</button>
+            </form>
 
             <p>Login</p>
-            <input type="email" value={emailLog} onChange={(evento) => {
-                    setEmailLog(evento.target.value)  
-                    setLoginErro("")
-                }
-            }placeholder="Email"/>
-            <input type="password" value={senhaLog} onChange={(evento) => {
-                    setSenhaLog(evento.target.value)  
-                    setLoginErro("")
-                }
-            }placeholder="Senha"/>
-            {loginErro? <p>{loginErro}</p> : null}
-            <button disabled={carregando} onClick={fazerLogin}>Login</button>
+            <form onSubmit={fazerLogin}>
+                <input type="email" required value={emailLog} onChange={(evento) => {
+                        setEmailLog(evento.target.value)
+                        setLoginErro("")
+                    }
+                }placeholder="Email"/>
+                <input type="password" required value={senhaLog} onChange={(evento) => {
+                        setSenhaLog(evento.target.value)
+                        setLoginErro("")
+                    }
+                }placeholder="Senha"/>
+                {loginErro? <p>{loginErro}</p> : null}
+                <button disabled={carregando} type="submit">Login</button>
+            </form>
+
+            {sessaoExpirada && <p>Sua sessão expirou. Faça login novamente.</p>}
         </div>
     )
 }

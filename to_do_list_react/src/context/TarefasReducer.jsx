@@ -11,16 +11,12 @@ export function tarefasReducer(estadoAtual, acao) {
         return estadoAtual.filter(tarefa => tarefa.id !== acao.id)
     }
 
-    if (acao.type === "ALTERNAR_CONCLUSAO") {
+    if (acao.type === "ALTERNAR_CONCLUSAO" || acao.type === "SALVAR_TAREFA" || acao.type === "ALTERAR_PRIORIDADE") {
         return estadoAtual.map((tarefa) => tarefa.id === acao.tarefa.id ? acao.tarefa : tarefa)
     }
 
-    if (acao.type === "SALVAR_TAREFA") {
-        return estadoAtual.map((tarefa) => tarefa.id === acao.tarefa.id ? acao.tarefa : tarefa)
-    }
-
-    if (acao.type === "ALTERAR_PRIORIDADE") {
-        return estadoAtual.map((tarefa) => tarefa.id === acao.tarefa.id ? acao.tarefa : tarefa)
+    if (acao.type === "LIMPAR_TAREFAS") {
+        return []
     }
 
     return estadoAtual

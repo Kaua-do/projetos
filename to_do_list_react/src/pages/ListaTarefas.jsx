@@ -1,39 +1,111 @@
-import { useState } from "react";
-import {ItemTarefa, BarraProgresso} from "../components/ItemTarefa";
+import { useEffect, useState, useCallback } from "react";
+import {ItemTarefa} from "../components/ItemTarefa";
 import {useTarefas} from "../context/useTarefas";
 
-function ListaTarefas() {
-    const {tarefas, filtro, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, tarefasErro, alterarPrioridade} = useTarefas()
+function ListaTarefas({
+    modoSelecao,
+    tarefasSelecionadas,
+    setTarefasSelecionadas,
+    cancelarEdicaoAtual,
+    tarefasFiltradasEOrdenadas,
+    setTarefaParaExcluir,
+    limparEdicaoAtual,
+    setLimparEdicaoAtual,
+    pegarDataAtual
+}) {
+    const {alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro} = useTarefas()
 
-    let tarefasFiltradas = tarefas
-    
-    if (filtro === 'pendentes') {
-        tarefasFiltradas = tarefas.filter(tarefa => tarefa.status === "pendente")
-    }
-
-    if (filtro === 'concluidas') {
-        tarefasFiltradas = tarefas.filter(tarefa => tarefa.status === "concluida")
-    }
-
-    function tentarExcluirTarefa(id) {
-        excluirTarefa(id)
-
-        if (idEditando === id) {
-            setIdEditando(null)
-            setTextoEdicao("")
-        }
-    }
-
-    function tentarAlternarConclusao(id) {
-        alternarConclusao(id)
-    }
+    const [menuAbertoId, setMenuAbertoId] = useState(null)
 
     const [edicao, setEdicao] = useState({
         id: null,
         campo: null
     })
-
+    
     const [textoEdicao, setTextoEdicao] = useState("")
+
+    const cancelarEdicao = useCallback(() => {
+            setErrosCampos({
+                titulo: "",
+                descricao: "",
+                data_prazo: ""
+            })
+
+            setEdicao({
+                id: null,
+                campo: null
+            })
+
+            setTextoEdicao("")
+        })
+
+        const dadosEdicao = {
+            edicao,
+            textoEdicao,
+            setTextoEdicao
+        }
+
+    useEffect(() => {
+        if (limparEdicaoAtual) {
+            cancelarEdicao()
+            setLimparEdicaoAtual(false)
+        }}, [limparEdicaoAtual, cancelarEdicao])
+
+    useEffect(() => {
+        function fecharMenus(evento) {
+            if (!evento.target.closest(".menu-tarefa")) {
+                setMenuAbertoId(null)
+            }
+        }
+
+        document.addEventListener("click", fecharMenus)
+
+        return () => {
+            document.removeEventListener("click", fecharMenus)
+        }
+    }, [])
+
+    useEffect(() => {
+        if (modoSelecao) {
+            setMenuAbertoId(null)
+        }
+    }, [modoSelecao])
+
+    function alternarSelecao(id) {
+        setTarefasSelecionadas(anterior => {
+            if (anterior.includes(id)) {
+                return anterior.filter(idSelecionado => idSelecionado !== id)
+            }
+
+            return [...anterior, id]
+        })
+    }
+
+    useEffect(() => {
+        if (cancelarEdicaoAtual) {
+            cancelarEdicao()
+        }
+    }, [cancelarEdicaoAtual, cancelarEdicao])
+
+    async function tentarAlternarConclusao(id) {
+        setApiErroTarefa({
+            id: "",
+            erro: ""
+        })
+
+        const resposta = await alternarConclusao(id)
+
+        if (!resposta.sucesso) {
+            setApiErroTarefa({
+                id,
+                erro: resposta.erro
+            })
+        }
+    }
+
+    
+
+    
 
     function iniciarEdicao(tarefa, campo) {
         setEdicao({
@@ -44,16 +116,62 @@ function ListaTarefas() {
         setTextoEdicao(tarefa[campo] ?? "")
     }
 
+    const [errosCampos, setErrosCampos] = useState({
+        titulo: "",
+        descricao: "",
+        data_prazo: ""
+    })
+
+    const [apiErroTarefa, setApiErroTarefa] = useState({
+        id: "",
+        erro: ""
+    })
+
     async function tentarSalvarTarefa(id, campo, novoTexto) {
-        if (novoTexto.trim().length < 1 && campo === "titulo") {
+        setApiErroTarefa({
+            id: "",
+            erro: ""
+        })
+
+        if (campo === "titulo" && novoTexto.trim().length < 1) {
+            setErrosCampos(anterior => ({...anterior, titulo: "Título não pode estar vazio"}))
             return
         }
         
         if (novoTexto === "" && campo === "data_prazo") {
             novoTexto = null
+        } 
+
+        if (novoTexto && campo === "data_prazo") {
+            const dataAtualFormatada = pegarDataAtual()
+            
+            if (novoTexto < dataAtualFormatada) {
+                setErrosCampos(anterior => ({...anterior, data_prazo: "Digite uma data de prazo válida."}))
+                return
+            }
         }
 
-        await salvarTarefa(id, campo, novoTexto)
+        const resposta = await salvarTarefa(id, campo, novoTexto)
+
+        if (!resposta.sucesso) {
+            setApiErroTarefa({
+                id,
+                erro: resposta.erro
+            })
+
+            return
+        }
+
+        setErrosCampos({
+            titulo: "",
+            descricao: "",
+            data_prazo: ""
+        })
+
+        setApiErroTarefa({
+            id: "",
+            erro: ""
+        })
 
         setEdicao({
             id: null,
@@ -63,48 +181,51 @@ function ListaTarefas() {
         setTextoEdicao("")
     }
 
-    function cancelarEdicao() {
-        setEdicao({
-            id: null,
-            campo: null
+    
+
+    async function tentarAlterarPrioridade(id, novaPrioridade) {
+        setApiErroTarefa({
+            id: "",
+            erro: ""
         })
-        setTextoEdicao("")
+
+        const resposta = await alterarPrioridade(id, novaPrioridade)
+
+        if (!resposta.sucesso) {
+            setApiErroTarefa({
+                id,
+                erro: resposta.erro
+            })
+        }
     }
 
-    const dadosEdicao = {
-        edicao,
-        textoEdicao,
-        setTextoEdicao
-    }
-
-    function tentarAlterarPrioridade(id, novaPrioridade) {
-        alterarPrioridade(id, novaPrioridade)
-    }
-
-            <div>
-                <BarraProgresso
-                    tarefas={tarefas}
-                />
-            </div>
     return (
         <div>
+            {tarefasCarregamentoErro ? <span>{tarefasCarregamentoErro}</span> : null}
             
             <ul id="lista">
-                {tarefasFiltradas.map((tarefa) => (
+                {tarefasFiltradasEOrdenadas.map((tarefa) => (
                     <ItemTarefa
                         key={tarefa.id}
                         tarefa={tarefa}
                         dadosEdicao={dadosEdicao}
                         alternarConclusao={tentarAlternarConclusao}
-                        excluirTarefa={tentarExcluirTarefa}
                         iniciarEdicao={iniciarEdicao}
-                        salvarTarefa={tentarSalvarTarefa}
+                        tentarSalvarTarefa={tentarSalvarTarefa}
                         cancelarEdicao={cancelarEdicao}
                         tentarAlterarPrioridade={tentarAlterarPrioridade}
+                        apiErroTarefa={apiErroTarefa}
+                        errosCampos={errosCampos}
+                        setErrosCampos={setErrosCampos}
+                        modoSelecao={modoSelecao}
+                        selecionada={tarefasSelecionadas.includes(tarefa.id)}
+                        alternarSelecao={() => alternarSelecao(tarefa.id)}
+                        setTarefaParaExcluir={setTarefaParaExcluir}
+                        menuAbertoId={menuAbertoId}
+                        setMenuAbertoId={setMenuAbertoId}
                     />
                 ))}
             </ul>
-            {tarefasErro ? <p>{tarefasErro}</p> : null}
         </div> 
     )
 }

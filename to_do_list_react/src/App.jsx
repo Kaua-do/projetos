@@ -1,6 +1,4 @@
 import './App.css'
-import ListaTarefas from './pages/ListaTarefas' 
-import { Perfil } from './pages/Perfil'
 import { UsuarioProvider } from './context/UsuarioProvider'
 import { TarefasProvider } from './context/TarefasProvider'
 import { Routes, Route } from 'react-router-dom'
@@ -27,7 +25,6 @@ function App() {
                     <Route element={<RotaProtegida />}>
                         <Route path="/painel" element={<Painel />}>
                             <Route index element={<Inicio />} />
-                            <Route path="tarefas" element={<ListaTarefas />} />
                             <Route path="*" element={<PaginaNaoEncontrada />} />
                         </Route>
                     </Route>

@@ -16,11 +16,6 @@
     background-color: #22c55e;
 }
 
-
-#lista {
-    border: 1px solid black;
-}
-
 :root {
     /* Cores principais */
     --cor-primaria: #315FEA;
@@ -69,7 +64,7 @@
     }
 }
 
-#avisoSessao {
+.avisoSessao {
     background-color: #fff3cd;
     color: #664d03;
     border: 1px solid #ffecb5;
@@ -111,6 +106,16 @@
         border-width 300ms ease;
 }
 
+.tarefa.selecionada {
+    border: 2px solid #e09b45;
+    background-color: #fff3df;
+}
+
+.tarefa {
+    padding: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
 * {
     box-sizing: border-box;
 }
@@ -132,6 +137,126 @@ main {
 
 .erro {
     color: red;
+    font-size: 0.8em;
+}
+
+.erroapi {
+    color: red;
+    text-align: center;
+}
+
+.div-checkbox-menu {
+    display: flex;
+    justify-content: space-between;
+}
+
+.botao-menu-tarefa {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 1.2em;
+}
+
+.menu-tarefa {
+    position: relative;
+}
+
+.opcoes-menu-tarefa {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    z-index: 10;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-superficie);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+    width: 100px;
+
+    transition:
+        opacity 160ms ease,
+        transform 160ms ease,
+        visibility 160ms ease;
+}
+
+.opcoes-menu-tarefa.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.botao-opcao-menu-tarefa {
+    background-color: var(--cor-superficie);
+    padding: 6px;
+    border: 1px solid transparent;
+    color: var(--cor-texto);
+    font-size: 0.7em;
+}
+
+.botao-opcao-menu-tarefa.titulotarefa {
+    border-radius: 6px 6px 0px 0px;
+}
+
+.botao-opcao-menu-tarefa.titulotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease
+}
+
+.botao-opcao-menu-tarefa.descricaotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease
+}
+
+.botao-opcao-menu-tarefa.prazotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease
+
+}
+
+.botao-opcao-menu-tarefa.excluirtarefa {
+    border-radius: 0px 0px 6px 6px;
+}
+
+.botao-opcao-menu-tarefa.excluirtarefa:hover {
+    background-color: rgba(255, 0, 0, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease
+}
+
+#modalexclusaoindividual {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background-color: rgb(0 0 0 / 50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.titulotarefamodal {
+    font-weight: 700;
 }
 
 .concluido {
@@ -148,13 +273,21 @@ main {
     background-color: #F4F6FB;
 }
 
-.prazovencidotexto {
+.prazovencido {
     text-decoration: line-through;
     color: red;
 }
 
+.prazovencehoje {
+    color: black;
+}
+
 .prazovencidodiv {
     color: red;
+}
+
+.menuselecao {
+    width: 60px;
 }
 
 .ativo {
@@ -226,7 +359,7 @@ main {
 
 .conteudomodal {
     width: 100%;
-    max-width: 400px;
+    max-width: 415px;
     padding: 24px;
     background-color: var(--cor-superficie);
     border-radius: 12px;
@@ -240,16 +373,13 @@ main {
     color: var(--cor-erro);
 }
 
-.conteudomodal > p {
-    color: var(--cor-texto);
-}
-
-.conteudomodal > .tituloaviso {
+.tituloaviso {
     display: flex;
     flex-direction: row-reverse;
     justify-content: start;
     gap: 10px;
     font-size: 1.4em;
+    margin-bottom: 5px;
 }
 
 .conteudomodal > .carregamento {
@@ -311,18 +441,29 @@ main {
     gap: 8px;
 }
 
-.botoesmodal .cancelar {
+.cancelar {
     background-color: var(--cor-primaria);
     color: white;
     font-weight: 600;
-    border: 1px solid var(--cor-primaria);
-    border-radius: 8px;
-    padding: 5px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 0px;
     width: 85px;
+    height: 22px;
 }
 
-.botoesmodal .cancelar:hover {
+.cancelar:hover, .cancelarmodal:hover {
     background-color: var(--cor-primaria-hover);
+}
+
+.botoesmodal .cancelarmodal {
+    background-color: var(--cor-primaria);
+    color: white;
+    font-weight: 600;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0px;
+    width: 78px;
 }
 
 .botoesmodal .excluir {
@@ -332,7 +473,7 @@ main {
     border: 1px solid transparent;
     border-radius: 8px;
     padding: 5px;
-    width: 78px;
+    max-width: 150px;
 }
 
 .excluirnovamente {
@@ -353,7 +494,7 @@ main {
     color: white;
 }
 
-.botoesmodal .cancelar:active, .excluir:active, .excluirnovamente:active {
+.cancelar:active, .cancelarmodal:active, .excluir:active, .excluirnovamente:active {
     transform: scale(0.99);
 }
 
@@ -449,7 +590,6 @@ main {
 .campo{
     display: flex;
     flex-direction: column;
-    gap: 5px;
     padding: 2px;
     width: 100%;
     height: 20%;
@@ -467,45 +607,51 @@ main {
     outline: 1px solid var(--cor-foco);
 }
 
-#mensagenstitulo, #mensagensdescricao {
+#mensagenstitulocriacao, #mensagenstitulo, #mensagensdescricao, #mensagensdescricaocriacao {
     display: flex;
     justify-content: space-between;
 }
 
-#mensagenstitulo p, #mensagensdescricao p{
-    font-size: 0.8em;
-    margin: 0px;
+#mensagensdescricao {
+    width: 200px;
 }
 
 .div-titulo {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
-#titulo {
-    padding: 0px;
+#titulocriacao {
+    padding: 2px;
     width: 100%;
     border-radius: 5px;
-    background-color: var(--cor-superficie);
     border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
     color: var(--cor-texto);
+    font-weight: 700;
 }
 
 .div-descricao {
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
-#descricao {
+.elementosdescricao {
+    display: flex;
+}
+
+#descricaocriacao {
+    padding: 2px;
     width: 100%;
     height: 80px;
     border-radius: 5px;
-    background-color: var(--cor-superficie);
     border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
     color: var(--cor-texto);
 }
 
 .div_prioridade-status {
     display: flex;
     gap: 10px;
+    margin-top: 5px;
     margin-bottom: 10px;
 }
 
@@ -516,7 +662,7 @@ main {
     font-size: 0.7em;
 }
 
-.dataprazo, .datacriacao, .dataconclusao {
+#dataprazo, .datacriacao, .dataconclusao {
     font-size: 0.8em;
 }
 
@@ -537,24 +683,48 @@ main {
     color: var(--cor-texto-secundario);
 }
 
-#titulo:focus, #descricao:focus, #data:focus {
+.titulo:focus, .descricao:focus, #data:focus, #titulocriacao:focus, #descricaocriacao:focus {
     outline: 1px solid var(--cor-foco);
     border-color: var(--cor-foco);
-}
-
-#mensagenstitulo .div-contador, #mensagensdescricao .div-contador {
-    display: flex;
-    justify-content: end;
 }
 
 #errotitulo, #errodescricao, #msgerrodata {
     text-align: start;
     font-size: 0.8em;
-    margin: 0px 0px 0px 3px;
     height: 20%;
 }
 
+#mensagenstitulo {
+    width: 200px;
+}
 
+.contadortitulo, .contadordescricao {
+    font-size: 0.8em;
+}
+
+#titulo {
+    font-weight: 700;
+}
+
+.titulo {
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    padding: 2px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.descricao {
+    width: 200px;
+    height: 50px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    padding: 2px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+}
 
 #adicionar {
     margin-left: 2px;
@@ -688,7 +858,7 @@ main {
     border: 1px solid var(--cor-borda);
 }
 
-.botaofiltro:active, #apagarfiltradas:active, #adicionar:active, #resetarfiltros:active, .checkbox {
+.botaofiltro:active, #apagarfiltradas:active, #adicionar:active, #resetarfiltros:active {
     transform: scale(0.99);
 }
 
@@ -711,11 +881,11 @@ main {
     padding: 8px;
 }
 
-#checkbox {
+.checkbox {
     display: flex;
     justify-content: start;
     transform: scale(1.5);
-    width: 15px;
+
     margin-bottom: 10px;
 }
 
@@ -800,8 +970,8 @@ main {
     background-color: #dc262611;
 }
 
-.divintermediaria .salvar, .salvardata {
-    width: 80px;
+.salvar, .salvardata {
+    width: 85px;
     background-color: var(--cor-primaria);
     border: 1px solid var(--cor-borda);
     border-radius: 5px;
@@ -822,17 +992,21 @@ main {
 
 #lista {
     list-style: none;
-    padding: 4px 10px 10px 10px;
     margin-top: 5px;
     max-height: 400px;
     overflow-y: auto;
 }
 
 .elementoslista {
-    position: relative;
-    display: grid;
-    grid-template-columns: 22px 1fr 30px;
+    display: flex;
     padding: 10px;
+}
+
+.intermedirariaelementoslista {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
 }
 
 .elementoslista .menuselecao{
@@ -841,10 +1015,10 @@ main {
 
 .divselecionartarefas {
     position: absolute;
-    top: 30px;
-    right: 35px;
+    top: 18px;
+    right: 60px;
     width: 130px;
-    z-index: 1000;
+    z-index: 999;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-5px);
@@ -960,12 +1134,10 @@ main {
     margin: 0px;
 }
 
-#lista li .container .editar-propriedade, .salvar {
-    font-size: 0.7em;
-    width: 70px;
-    height: 20px;
+.salvar {
+    font-size: 0.8em;
+    height: 22px;
     border-radius: 6px;
-
 }
 
 .divdata span {
