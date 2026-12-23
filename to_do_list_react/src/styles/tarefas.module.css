@@ -1,0 +1,1191 @@
+#paginatarefas {
+  min-height: 100vh;
+  width: 100vw;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo);
+}
+
+#areacriacao {
+    text-align: start;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: var(--cor-superficie);
+    box-shadow: 0 2px 8px rgb(23 32 51 / 5%);
+}
+
+#areacriacao i, #containerfiltros i {
+    margin-left: 2px;
+    color: var(--cor-primaria);
+}
+
+.nomearea {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+#mostrarestadotarefa {
+    color: var(--cor-texto);
+    font-weight: 600;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    padding: 2px;
+    width: 100%;
+    height: 20%;
+}
+
+#titulocriacao {
+    padding: 2px;
+    width: 100%;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.divtitulo {
+    margin-bottom: 5px;
+}
+
+.divdescricao {
+    margin-bottom: 5px;
+}
+
+.elementosdescricao {
+    display: flex;
+}
+
+#descricaocriacao {
+    padding: 2px;
+    width: 100%;
+    height: 80px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+}
+
+.divprioridadestatus {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.input-propriedade {
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-superficie);
+    border-radius: 5px;
+}
+
+.input-propriedade:focus {
+    border-color: var(--cor-foco);
+    outline: 1px solid var(--cor-foco);
+}
+
+#mensagenstitulocriacao, #mensagenstitulo, #mensagensdescricao, #mensagensdescricaocriacao {
+    display: flex;
+    justify-content: space-between;
+}
+
+#mensagensdescricao {
+    width: 200px;
+}
+
+#conteudostatus, .conteudoprioridade, #conteudoprioridade {
+    border: 1px solid black;
+    border-radius: 15px;
+    padding: 5px;
+    font-size: 0.7em;
+}
+
+.dataprazoedicao {
+    font-size: 0.8em;
+}
+
+.dataprazoedicao {
+    border: 1px solid var(--cor-borda);
+    border-radius: 3px;
+    background-color: var(--cor-superficie);
+}
+
+.dataprazoedicao:focus {
+    outline: 1px solid var(--cor-foco);
+    border-color: var(--cor-foco);
+}
+
+.datacriacao {
+    color: var(--cor-primaria);
+     font-size: 0.9em;
+}
+
+.data {
+    margin-bottom: 10px;
+}
+
+.data p {
+    margin: 0px;
+    font-size: 0.8em;
+    color: var(--cor-texto-secundario);
+}
+
+#data {
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    color: var(--cor-texto-secundario);
+}
+
+.titulo:focus, .descricao:focus, #data:focus, #titulocriacao:focus, #descricaocriacao:focus {
+    outline: 1px solid var(--cor-foco);
+    border-color: var(--cor-foco);
+}
+
+#errotitulo, #errodescricao, #msgerrodata {
+    text-align: start;
+    font-size: 0.8em;
+    height: 20%;
+}
+
+#mensagenstitulo {
+    width: 200px;
+}
+
+.contadortitulo, .contadordescricao {
+    font-size: 0.8em;
+}
+
+#titulo {
+    font-weight: 700;
+}
+
+.titulo {
+    width: 200px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    padding: 2px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.descricao {
+    width: 200px;
+    height: 50px;
+    border-radius: 5px;
+    border: 1px solid var(--cor-borda);
+    padding: 2px;
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto);
+}
+
+#adicionar {
+    margin-left: 2px;
+    width: 100px;
+    border-radius: 5px;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
+    color: white;
+    font-weight: 600;
+    padding: 3px;
+}
+
+#adicionar:hover, .salvar:hover, #mostrarfiltros:hover, #resetarfiltros:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+#filtros {
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: var(--cor-superficie);
+    box-shadow: 0 2px 8px rgb(23 32 51 / 5%);
+    height: 55px;
+    transition: height 360ms ease;
+}
+
+#filtros.aberto {
+    height: 240px;
+}
+
+#containerfiltros div {
+    display: flex;
+    margin: 0px;
+}
+
+#agrupadorelementosfiltro {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-fundo);
+    padding: 2px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+
+    transition:
+        opacity 360ms ease,
+        transform 360ms ease,
+        visibility 360ms ease;
+}
+
+#containerfiltros div * {
+    margin: 0px;
+}
+
+#colunaum, #colunadois {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 50%;
+    padding: 5px; 
+}
+
+#colunaum p, #colunadois p {
+    font-size: 0.9em;
+}
+
+#containerfiltros select {
+    width: 100%;
+    margin-top: 5px;
+    color: var(--cor-texto);
+}
+
+#containerfiltros select:focus {
+    border-color: var(--cor-primaria);
+    outline: 1px solid var(--cor-primaria);
+}
+
+#containerfiltros #status, #prioridade, #datacriacao, #dataconclusao, #ordenarpor, #ordem {
+    display: flex;
+    flex-direction: column;
+}
+
+#divreset {
+    justify-content: end;
+    padding: 5px;
+
+}
+
+#resetarfiltros {
+    border-radius: 8px;
+    border: 1px solid var(--cor-borda);
+    background-color: var(--cor-primaria);
+    color: white;
+    padding: 6px;
+}
+
+#filtros .elementosiniciais {
+    display: flex;
+    align-items: center;
+}
+
+#filtros .elementosiniciais .elementos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 5px 0px 5px 5px;
+}
+
+#filtros div {
+    display: flex;
+}
+
+.botaofiltro {
+    font-size: 0.9em;
+    padding: 4px;
+    border-radius: 8px;
+    width: 90px;
+    color: white;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
+}
+
+#apagarfiltradas {
+    border: 1px solid var(--cor-borda);
+    background-color: #DC2626;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 5px;
+    margin-right: 8px;
+}
+
+#apagarfiltradas:hover {
+    background-color: #B91C1C;
+}
+
+.carregamento {
+    position: relative;
+}
+
+.divporcentagem {
+    position: absolute;
+    top: 2px;
+    right: 157px;
+    z-index: 1;
+}
+
+.divcheckbox {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    width: 100%;
+    padding: 8px;
+}
+
+#checkbox {
+    display: flex;
+    justify-content: start;
+    transform: scale(1.5);
+
+    margin-bottom: 0px;
+}
+
+.areamenu {
+    position: relative;
+}
+
+.divopcao {
+    position: absolute;
+    top: 100%;
+    right: 25px;
+    z-index: 10;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+
+    tran3ition:
+        opacity 360ms ease,
+        transform 360ms ease,
+        visibility 360ms ease;
+}
+
+.divopcao.aberto, #divreset.aberto, #agrupadorelementosfiltro.aberto, #divselecionartarefas.aberto{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.divopcao * {
+    display: flex;
+    background-color: white;
+    border: 1px solid transparent;
+    border-radius: 6px;
+}
+
+.divelementoseditar.oculto, .divelementosprazo.oculto {
+    display: none;
+}
+
+.divopcao button {
+    display: flex;
+    justify-content: start;
+    flex-direction: row-reverse;
+    gap: 5px;
+    width: 100%;
+    padding: 8px;
+}
+
+.divopcao button:hover {
+    transform: translateX(2px);
+}
+
+.divopcao button {
+    transi3ion:
+        background-color 380ms ease,
+        color 380ms ease,
+        transform 380ms ease;
+}
+
+.divopcao button i {
+    font-size: 15px;
+}
+
+.opcaoexcluir:hover {
+    background-color: #dc262611;
+}
+
+.salvardata {
+    width: 85px;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    color: white;
+    font-weight: 600;
+}
+
+#divlista {
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-superficie);
+    box-shadow: 0 2px 8px rgb(23 32 51 / 5%);
+    padding: 10px;
+}
+
+#lista {
+    list-style: none;
+    margin-top: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.elementoslista {
+    display: flex;
+    width: 100%;
+}
+
+.intermedirariaelementoslista {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.elementoslista .menuselecao{
+    text-align: center;
+}
+
+#divselecionartarefas {
+    position: absolute;
+    top: 25px;
+    right: 70px;
+    width: 130px;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+
+    transition:
+        opacity 260ms ease,
+        transform 260ms ease,
+        visibility 260ms ease;
+}
+
+#divselecionartarefas > .intermediaria {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+}
+
+.selecionartarefas, .cancelarselecao, .excluirselecionadas {
+    color: var(--cor-texto);
+    background-color: white;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+#divselecionartarefas .cancelarselecao:hover {
+    transform: translateX(2px);
+    background-color: #244cc511;
+}
+
+#divselecionartarefas .excluirselecionadas:hover {
+    transform: translateX(2px);
+    background-color: rgba(255, 0, 0, 0.048);
+}
+
+#lista li {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 6px;
+    border-radius: 6px;
+}
+
+#lista li .containerintermediario {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#lista li .containerintermediario .divmsgerroapi p {
+    margin: 0px;
+    text-align: center;
+}
+
+#lista li .containerintermediario .divopcao div {
+    width: 100%;
+}
+
+#lista li .container {
+    padding: 0px 8px 8px 8px;
+}
+
+#lista li .container .excluir {
+    width: 70px;
+    border-radius: 6px;
+}
+
+#lista li .container .propriedade {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 5px;
+}
+
+.editar-propriedade:hover {
+    background-color: #1d4fd817;
+}
+
+#lista li .container .propriedade .divintermediaria {
+    display: flex;
+}
+
+#lista li .container .divtitulo h3{
+    margin: 0px;
+    height: 20px;
+}
+
+#lista li .container .divtitulo .input-propriedade {
+    max-width: 150px;
+}
+
+#lista li .container .divdescricao p.conteudo {
+    overflow-wrap: anywhere;
+    white-space: normal;
+    margin: 0px;
+}
+
+#lista li .container .divtitulo .divmsgtitulo {
+    max-width: 150px;
+}
+
+#lista li .container .divdescricao .divmsgdescricao {
+    max-width: 180px;
+}
+
+#lista li .container .divdescricao .divmsgdescricao, .divmsgtitulo {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+}
+
+.salvar {
+    font-size: 0.8em;
+    height: 22px;
+    border-radius: 6px;
+    width: 95px;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
+    border-radius: 5px;
+    color: white;
+    font-weight: 600;
+}
+
+.divdata span {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    font-size: 0.75em;
+}
+
+.divdata .divintermediaria {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.divdata i {
+    font-size: 0.75em;
+}
+
+#lista li .container .propriedade .input-descricao {
+    width: 180px;
+    height: 80px;
+}
+
+.div-parteum {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.div-parteum, .div-partedois, .div-partetres {
+    margin-bottom: 8px;
+}
+
+.div-partedois {
+    display: flex;
+    gap: 10px;
+}
+
+.div-partedois .coteudoprioridade .verde {
+    background-color: green;
+    color: green;
+}
+
+.div-partedois .conteudoprioridade, #conteudoprioridade{
+    font-size: 0.7em;
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.div-partedois .div-status {
+    border-radius: 12px;
+}
+
+.div-partedois .div-status .conteudostatus {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7em;
+    padding: 5px;
+}
+
+.div-partetres {
+    font-size: 0.75em;
+}
+
+#logout i {
+    margin: 0px;
+    font-size: 1.5em;
+    color: var(--cor-texto);
+}
+
+.concluido {
+    color: var(--cor-sucesso);
+    font-size: 0.9em;
+}
+
+.checkboxmarcado {
+    accent-color: var(--cor-sucesso);
+}
+
+.tarefamarcada {
+    border-color: #315FEA;
+    outline: 2px solid #315FEA;
+    background-color: #F4F6FB;
+}
+
+.prazovencido {
+    text-decoration: line-through;
+    color: red;
+    font-size: 0.9em;
+}
+
+.prazovencidodiv {
+    color: red;
+}
+
+.prazonormal {
+    font-size: 0.9em;
+    color: orange;
+}
+
+.campoinvalido-tarefa {
+    border-color: var(--cor-erro);
+    box-shadow: 0 0 0 2px rgb(220 38 38 / 40%);
+    animation: tremer 0.25s ease-in-out;
+}
+
+.menuselecao {
+    width: 75px;
+    color: white;
+    background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.menuselecao:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+#ativo {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+}
+
+.selectfiltros {
+    border: 1px solid #93C5FD;
+}
+
+.inativo {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+}
+
+.pendente {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+.concluida {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.concluidaa {
+    border: 1px solid #BBF7D0;
+}
+
+.pendentee {
+    border: 1px solid var(--cor-borda);
+}
+
+.baixa {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+.media {
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #FCD34D;
+}
+
+.alta {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+.prazovencehoje {
+    color: #92400E;
+    font-size: 0.9em;
+}
+
+.erroapi {
+    color: red;
+    text-align: center;
+}
+
+.divcheckboxmenu {
+    display: flex;
+    justify-content: space-between;
+    padding: 0px 6px 6px 6px;
+}
+
+.botaomenutarefa {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 1.3em;
+}
+
+.botaomenutarefa:hover {
+    color: var(--cor-primaria-hover);
+}
+
+.menutarefa {
+    position: relative;
+}
+
+.botaoselecionartarefas {
+    color: white;
+    background-color: var(--cor-primaria);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 3px;
+}
+
+.botaoselecionartarefas:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+.botaoexcluirselecionadas {
+    color: red;
+    background-color: var(--cor-superficie);
+    border: 1px 1px 0px 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.botaoexcluirselecionadas:hover {
+    background-color: rgba(255, 0, 0, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 260ms ease,
+        transform 260ms ease
+}
+
+.botaocancelarselecionadas {
+    color: var(--cor-primaria);
+    background-color: var(--cor-superficie);
+    border: 0px 1px 1px 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.botaocancelarselecionadas:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 260ms ease,
+        transform 260ms ease
+}
+
+.opcoesmenutarefa {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    z-index: 10;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background-color: var(--cor-superficie);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+    width: 120px;
+
+    transition:
+        opacity 230ms ease,
+        transform 230ms ease,
+        visibility 230ms ease;
+}
+
+.opcoesmenutarefa.aberto {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.botaoopcaomenutarefa {
+    background-color: var(--cor-superficie);
+    padding: 6px;
+    border: 1px solid transparent;
+    color: var(--cor-primaria);
+    font-size: 0.7em;
+}
+
+.botaoopcaomenutarefa.titulotarefa {
+    border-radius: 6px 6px 0px 0px;
+}
+
+.botaoopcaomenutarefa.titulotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 230ms ease,
+        transform 230ms ease
+}
+
+.botaoopcaomenutarefa.descricaotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 230ms ease,
+        transform 230ms ease
+}
+
+.botaoopcaomenutarefa.prazotarefa:hover {
+    background-color: rgba(0, 0, 255, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 230ms ease,
+        transform 230ms ease
+
+}
+
+.botaoopcaomenutarefa.excluirtarefa {
+    border-radius: 0px 0px 6px 6px;
+    color: red;
+}
+
+.botaoopcaomenutarefa.excluirtarefa:hover {
+    background-color: rgba(255, 0, 0, 0.048);
+    transform: translateX(2px);
+
+    transition:
+        background-color 360ms ease,
+        transform 360ms ease
+}
+
+.cancelar {
+    text-align: center;
+    background-color: var(--cor-primaria);
+    color: white;
+    font-weight: 600;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 0px;
+    width: 95px;
+    height: 22px;
+}
+
+.cancelar:hover, .cancelarmodal:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+.cancelar:active, .menuselecao:active, .botaofiltro:active, #apagarfiltradas:active, #adicionar:active, #resetarfiltros:active, .salvar:active, .salvardata, .botaograficos:active {
+    transform: scale(0.99);
+}
+
+#avisoSessao i {
+    font-size: 1em;
+}
+
+.novatarefa {
+    animation: aparecerTarefa 220ms ease-out;
+}
+
+.removendotarefa {
+    opacity: 0;
+    transform: translateX(12px);
+    max-height: 0;
+    margin-block: 0;
+    padding-block: 0;
+    border-width: 0;
+    overflow: hidden;
+    transition:
+        opacity 300ms ease,
+        transform 300ms ease,
+        max-height 300ms ease,
+        margin 300ms ease,
+        padding 300ms ease,
+        border-width 300ms ease;
+}
+
+.divprogresso {
+    margin: 0px 8px;
+    font-size: 0.8em;
+}
+
+.progresso {
+    color: black;
+}
+
+#tarefa.selecionada {
+    border: 2px solid #e09b45;
+    background-color: #fff3df;
+}
+
+#tarefa {
+    padding: 8px;
+    border: 1px solid var(--cor-borda);
+}
+
+.barrafundo {
+    width: 80px;
+    height: 12px;
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barrapreenchida {
+    height: 100%;
+    background-color: #22c55e;
+    transition: width 0.3s ease;
+}
+
+@keyframes aparecerTarefa {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.iconnovatarefa {
+    color: var(--cor-primaria);
+    margin-right: 3px;
+}
+
+.iconfiltros {
+    font-size: 1.2em;
+    color: var(--cor-primaria);
+}
+
+.iconlista {
+    color: var(--cor-primaria);
+    font-size: 1.2em;
+    margin-right: 5px;
+}
+
+.iconexcluir {
+    color: red;
+    margin-right: 3px;
+}
+
+.iconcancelar {
+    color: var(--cor-primaria);
+}
+
+.iconeditar {
+    color: var(--cor-primaria);
+    margin-right: 3px;
+}
+
+.iconcancelaredicao {
+    color: white;
+    margin-right: 3px;
+}
+
+.iconsave {
+    color: white;
+    margin-right: 3px;
+}
+
+.iconprazovencido {
+    color: red;
+    margin-right: 4px;
+}
+
+.iconprazo {
+    color: var(--cor-primaria);
+    margin-right: 3px;
+}
+
+.iconprazopendente {
+    color: orange;
+    margin-right: 3px;
+}
+
+.iconprazovencehoje {
+    color: #92400E;
+    margin-right: 3px;
+}
+
+.iconprazoconcluido {
+    color: #22c55e;
+    margin-right: 3px;
+}
+
+.iconconcluido {
+    color: #22c55e;
+    margin-right: 3px;
+    font-size: 0.9em;
+}
+
+.icongraficos {
+    color: var(--cor-primaria);
+    margin-right: 3px;
+}
+
+#containergraficos {
+    width: 100%;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgb(23 32 51 / 5%);
+}
+
+.divelementosgraficos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 40px;
+    padding: 10px 10px 0px 10px;
+}
+
+.botaograficos {
+    width: 90px;
+    background-color: var(--cor-primaria);
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px;
+    font-size: 0.9em;
+}
+
+.botaograficos:hover {
+    background-color: var(--cor-primaria-hover);
+}
+
+.divgraficos {
+    padding: 0px 10px 10px 10px;
+    transition: height 360ms ease;
+}
+
+.graficos {
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    pointer-events: none;
+    transition: opacity 360ms ease, transform 360ms ease, visibility 360ms ease;
+}
+
+.graficos.aberta {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.divresumotarefas {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.8em;
+    background-color: var(--cor-fundo);
+    padding: 10px;
+}
+
+.divresumotarefas > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.fundotarefastotal, .fundotarefasconcluidas, .fundotarefaspendentes, .fundotarefasvencidas {
+    display: flex;
+    flex-direction: column-reverse;
+    height: 100px;
+    width: 30px;
+    /*box-shadow: 2px 0px 5px 2px rgba(0, 0, 0, 0.123); <<< Opção para revisar*/ 
+}
+
+.tarefastotal {
+    height: 100px;
+    width: 100%;
+    background-color: var(--cor-primaria);
+    transition: height 360ms ease;
+}
+
+.tarefasconcluidas {
+    width: 100%;
+    background-color: #22c55e;
+    transition: height 360ms ease;
+}
+
+.tarefaspendentes {
+    width: 100%;
+    background-color: orange;
+    transition: height 360ms ease;
+}
+
+.tarefasvencidas {
+    width: 100%;
+    background-color: red;
+    transition: height 360ms ease;
+}
+

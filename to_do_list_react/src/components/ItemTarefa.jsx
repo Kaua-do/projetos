@@ -1,23 +1,7 @@
 import { useRef, useEffect } from "react";
-
-export function BarraProgresso ({tarefas}) {
-    const total = tarefas.length
-    const concluidas = tarefas.filter(tarefa => tarefa.status === "concluida").length
-    const porcentagem = total > 0 ? (concluidas / total) * 100 : 0
-
-    return (
-        <div>
-            <p>{porcentagem.toFixed(0)}% concluída</p>
-            <div className="barra-fundo">
-                <div
-                    className="barra-preenchida"
-                    style={{ width: `${porcentagem}%` }}
-                />
-            </div>
-            <p>Tarefas concluídas: {concluidas} de {total}</p>
-        </div>
-    )
-}
+import estilos from "../styles/tarefas.module.css"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faPenToSquare, faTrash, faFloppyDisk, faX,faExclamationCircle, faCircleCheck, faCalendarCheck, faCalendarDays} from "@fortawesome/free-solid-svg-icons"
 
 export function ItemTarefa({
     tarefa,
@@ -35,7 +19,8 @@ export function ItemTarefa({
     alternarSelecao,
     setTarefaParaExcluir,
     menuAbertoId,
-    setMenuAbertoId
+    setMenuAbertoId,
+    salvandoTarefa
 }) {
 
     const {edicao, textoEdicao, setTextoEdicao} = dadosEdicao
@@ -80,19 +65,20 @@ export function ItemTarefa({
     }
         
     return (
-        <li className={selecionada ? "tarefa selecionada" : "tarefa"} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
-            <div className="div-checkbox-menu">
+        <li id={estilos.tarefa} className={selecionada ? estilos.tarefamarcada : null} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
+            <div className={estilos.divcheckboxmenu}>
                 <input
-                    className={tarefa.status === "concluida" ? "checkbox checkboxmarcado" : "checkbox"}
+                    id={estilos.checkbox}
+                    className={tarefa.status === "concluida" ? estilos.checkboxmarcado : ""}
                     type="checkbox"
                     disabled={modoSelecao}
                     checked={tarefa.status === "concluida"}
                     onChange={() => alternarConclusao(tarefa.id)}
                 />
-                <div className="menu-tarefa">
+                <div className={estilos.menutarefa}>
                     <button
                         disabled={modoSelecao}
-                        className="botao-menu-tarefa"
+                        className={estilos.botaomenutarefa}
                         onClick={(evento) => {
                             evento.stopPropagation()
                             menuAbertoId === tarefa.id ? setMenuAbertoId(null) : setMenuAbertoId(tarefa.id)
@@ -101,35 +87,39 @@ export function ItemTarefa({
                         ⋮
                     </button>
                     
-                    <div className={`opcoes-menu-tarefa ${menuAbertoId === tarefa.id ? 'aberto' : ''}`}>
-                        <button className="botao-opcao-menu-tarefa titulotarefa" onClick={() => {
+                    <div className={menuAbertoId === tarefa.id ? `${estilos.opcoesmenutarefa} ${estilos.aberto}` : estilos.opcoesmenutarefa}>
+                        <button className={`${estilos.botaoopcaomenutarefa} ${estilos.titulotarefa}`} onClick={() => {
                             iniciarEdicao(tarefa, "titulo")
                             setMenuAbertoId(null)
-                            }}>Editar título</button>
+                            }}><FontAwesomeIcon icon={faPenToSquare} className={estilos.iconeditar}  />Editar título</button>
 
-                        <button className="botao-opcao-menu-tarefa descricaotarefa" onClick={() => {
+                        <button className={`${estilos.botaoopcaomenutarefa} ${estilos.descricaotarefa}`} onClick={() => {
                             iniciarEdicao(tarefa, "descricao")
                             setMenuAbertoId(null)
-                        }}>Editar descrição</button>
+                        }}><FontAwesomeIcon icon={faPenToSquare} className={estilos.iconeditar}  />Editar descrição</button>
 
-                        <button className="botao-opcao-menu-tarefa prazotarefa" onClick={() => {
+                        <button className={`${estilos.botaoopcaomenutarefa} ${estilos.prazotarefa}`} onClick={() => {
+                            if (tarefa.status === "concluida") {
+                                setMenuAbertoId(null)
+                                return
+                            }
                             iniciarEdicao(tarefa, "data_prazo")
                             setMenuAbertoId(null)
-                        }}>Editar prazo</button>
+                        }}><FontAwesomeIcon icon={faPenToSquare} className={estilos.iconeditar} />Editar prazo</button>
 
-                        <button className="botao-opcao-menu-tarefa excluirtarefa" onClick={() => {
+                        <button className={`${estilos.botaoopcaomenutarefa} ${estilos.excluirtarefa}`} onClick={() => {
                             setTarefaParaExcluir(tarefa)
                             setMenuAbertoId(null)
-                        }}>Excluir tarefa</button>
+                        }}><FontAwesomeIcon icon={faTrash} className={estilos.iconexcluir}/>Excluir tarefa</button>
                     </div>
                     
                 </div>
             </div>
             
             {edicao.id === tarefa.id && edicao.campo === "titulo" ? (
-                <div className="div-titulo">
+                <div className={estilos.divtitulo}>
                     <input
-                        className="titulo"
+                        className={estilos.titulo}
                         ref={inputEdicao}
                         type="text"
                         maxLength={20}
@@ -149,34 +139,35 @@ export function ItemTarefa({
                         }}
                     />
 
-                    <button disabled={modoSelecao} className="salvar" onClick={async () => {
+                    <button disabled={modoSelecao} className={estilos.salvar} onClick={async () => {
                         await tentarSalvarTarefa(tarefa.id, edicao.campo, textoEdicao)
                         }}>
-                        Salvar
+                        <FontAwesomeIcon icon={faFloppyDisk} className={estilos.iconsave} />
+                        {salvandoTarefa ? "Salvando..." : "Salvar"}
                     </button>
 
-                    <button disabled={modoSelecao} className="cancelar" onClick={cancelarEdicao}>Cancelar</button>
+                    <button disabled={modoSelecao} className={estilos.cancelar} onClick={cancelarEdicao}> <FontAwesomeIcon icon={faX} className={estilos.iconcancelaredicao} />Cancelar</button>
 
-                    <div id="mensagenstitulo">
+                    <div id={estilos.mensagenstitulo}>
                         <div>
                             {errosCampos.titulo? <span className="erro">{errosCampos.titulo}</span> : null}
                         </div>
                         <div>
-                            {edicao.id === tarefa.id ? edicao.campo === "titulo" ? <span className={textoEdicao.length === 20 ? "erro" : "contadortitulo"}>{textoEdicao.length}/20</span> : null : null}
+                            {edicao.id === tarefa.id ? edicao.campo === "titulo" ? <span className={textoEdicao.length === 20 ? "erro" : estilos.contadortitulo}>{textoEdicao.length}/20</span> : null : null}
                         </div>
                     </div>
                 </div>
             ) : (
-                <div className="div-titulo">
-                    <span id="titulo">{tarefa.titulo}</span>
+                <div className={estilos.divtitulo}>
+                    <span id={estilos.titulo}>{tarefa.titulo}</span>
                 </div>
             )}
 
             {edicao.id === tarefa.id && edicao.campo === "descricao" ? (
-                <div className="div-descricao">
-                    <div className="elementosdescricao">
+                <div className={estilos.divdescricao}>
+                    <div className={estilos.elementosdescricao}>
                         <textarea
-                            className="descricao"
+                            className={estilos.descricao}
                             ref={inputEdicao}
                             type="text"
                             maxLength={150}
@@ -194,31 +185,34 @@ export function ItemTarefa({
                                 }
                             }}
                         />
-                        <button disabled={modoSelecao} className="salvar" onClick={async () => {
+                        <button disabled={modoSelecao} className={estilos.salvar} onClick={async () => {
                             await tentarSalvarTarefa(tarefa.id, edicao.campo, textoEdicao)
                             }}>
-                            Salvar
+                            <FontAwesomeIcon icon={faFloppyDisk} className={estilos.iconsave} />
+                            {salvandoTarefa ? "Salvando..." : "Salvar"}
                         </button>
-                        <button disabled={modoSelecao} className="cancelar" onClick={cancelarEdicao}>Cancelar</button>
+                        <button disabled={modoSelecao} className={estilos.cancelar} onClick={cancelarEdicao}> <FontAwesomeIcon icon={faX} className={estilos.iconcancelaredicao} />Cancelar</button>
                     </div>
 
-                    <div id="mensagensdescricao">
+                    <div id={estilos.mensagensdescricao}>
                         <div>
                             {errosCampos.descricao? <span className="erro">{errosCampos.descricao}</span> : null}
                         </div>
                         <div>
-                            {edicao.id === tarefa.id ? edicao.campo === "descricao" ? <span className={textoEdicao.length === 150 ? "erro" : "contadordescricao"}>{textoEdicao.length}/150</span> : null : null}
+                            {edicao.id === tarefa.id ? edicao.campo === "descricao" ? <span className={textoEdicao.length === 150 ? "erro" : estilos.contadordescricao}>{textoEdicao.length}/150</span> : null : null}
                         </div>
                     </div>
                 </div>
             ) : (
-                <div className="div-descricao">
-                    <span id="descricao">{tarefa.descricao}</span>
+                <div className={estilos.divdescricao}>
+                    <span id={estilos.descricao}>{tarefa.descricao}</span>
                 </div>
             )}
 
-            <div className="div_prioridade-status">
-                <select disabled={modoSelecao} id="conteudoprioridade" className={tarefa.prioridade}  value={tarefa.prioridade} onChange={evento => tentarAlterarPrioridade(
+            <div className={estilos.divprioridadestatus}>
+                <select disabled={modoSelecao} id={estilos.conteudoprioridade} className={
+                    tarefa.prioridade === "baixa" ? estilos.baixa : tarefa.prioridade === "media" ? estilos.media : tarefa.prioridade === "alta" && estilos.alta
+                }  value={tarefa.prioridade} onChange={evento => tentarAlterarPrioridade(
                     tarefa.id,
                     evento.target.value
                 )}>
@@ -226,12 +220,13 @@ export function ItemTarefa({
                     <option value="media">Média</option>
                     <option value="alta">Alta</option>
                 </select>
-                <span id="conteudostatus" className={tarefa.status}>{tarefa.status === "concluida" ? "Concluída" : "Pendente"}</span>
+                <span id={estilos.conteudostatus} className={tarefa.status === "concluida" ? estilos.concluida : estilos.pendente}>{tarefa.status === "concluida" ? "Concluída" : "Pendente"}</span>
             </div>
-
+                
             {edicao.id === tarefa.id && edicao.campo === "data_prazo" ? (
                 <div>
                     <input
+                        className={estilos.dataprazoedicao}
                         ref={inputEdicao}
                         type="date"
                         value={textoEdicao}
@@ -250,13 +245,14 @@ export function ItemTarefa({
                         }}
                     />
 
-                    <button disabled={modoSelecao} className="salvar" onClick={async () => {
+                    <button disabled={modoSelecao} className={estilos.salvar} onClick={async () => {
                         await tentarSalvarTarefa(tarefa.id, edicao.campo, textoEdicao)
                         }}>
-                        Salvar
+                        <FontAwesomeIcon icon={faFloppyDisk} className={estilos.iconsave} />
+                        {salvandoTarefa ? "Salvando..." : "Salvar"}
                     </button>
 
-                    <button disabled={modoSelecao} className="cancelar" onClick={cancelarEdicao}>Cancelar</button>
+                    <button disabled={modoSelecao} className={estilos.cancelar} onClick={cancelarEdicao}> <FontAwesomeIcon icon={faX} className={estilos.iconcancelaredicao} />Cancelar</button>
 
                     <div>
                         <div>
@@ -266,19 +262,19 @@ export function ItemTarefa({
                 </div>
             ) : (
                 tarefa.data_prazo ? 
-                <div className="div-prazo">
+                <div>
                     {
                     verificarPrazo(tarefa.data_prazo) === "vencido" && tarefa.status === "pendente" ||
                     verificarPrazo(tarefa.data_prazo) === "vencido" && tarefa.data_prazo < tarefa.data_conclusao ? 
-                    <span id="dataprazo" className="prazovencido">Prazo: {tarefa.data_prazo} Vencido</span> 
+                    <span className={`${estilos.prazovencido} ${estilos.dataprazo}`}><FontAwesomeIcon icon={faExclamationCircle} className={estilos.iconprazovencido} />Prazo: {tarefa.data_prazo} Vencido</span> 
                     : 
                     verificarPrazo(tarefa.data_prazo) === "vence_hoje" && tarefa.status === "pendente" ? 
-                    <span id="dataprazo" className="prazovencehoje">Prazo: {tarefa.data_prazo} Vence hoje</span> 
+                    <span className={`${estilos.prazovencehoje} ${estilos.dataprazo}`}><FontAwesomeIcon icon={faCalendarDays} className={estilos.iconprazovencehoje} />Prazo: {tarefa.data_prazo} Vence hoje</span> 
                     : 
                     tarefa.status === "concluida" ?
-                    <span id="dataprazo">Prazo: {tarefa.data_prazo} Concluído</span>
+                    <span className={`${estilos.concluido} ${estilos.dataprazo}`}><FontAwesomeIcon icon={faCalendarCheck} className={estilos.iconprazoconcluido} />Prazo: {tarefa.data_prazo} Concluído</span>
                     :
-                    <span id="dataprazo">Prazo: {tarefa.data_prazo}</span>
+                    <span className={estilos.prazonormal}><FontAwesomeIcon icon={faCalendarDays} className={estilos.iconprazopendente} />Prazo: {tarefa.data_prazo}</span>
                     }
                 </div>
                 :
@@ -286,17 +282,18 @@ export function ItemTarefa({
             )}
 
             <div>
-                <span className="datacriacao">Criado em: {formatarData(tarefa.criado_em)}</span>
+                <span className={estilos.datacriacao}><FontAwesomeIcon icon={faCalendarDays} className={estilos.iconprazo} />Criado em: {formatarData(tarefa.criado_em)}</span>
             </div>
 
             {tarefa.status === "concluida" ? (
-                <div>
-                    <span className="dataconclusao">Concluída em: {formatarData(tarefa.data_conclusao)}</span>
+                <div style={{display: "flex"}}>
+                    <FontAwesomeIcon icon={faCircleCheck} className={estilos.iconconcluido} />
+                    <span id={estilos.dataconclusao} className={estilos.concluido}>Concluída em: {formatarData(tarefa.data_conclusao)}</span>
                 </div>
             ): null
-            }
+            } 
 
-            {apiErroTarefa.erro ? apiErroTarefa.id === tarefa.id ? <span className="erroapi">{apiErroTarefa.erro}</span> : null : null}
+            {apiErroTarefa.erro ? apiErroTarefa.id === tarefa.id ? <span className={estilos.erroapi}>{apiErroTarefa.erro}</span> : null : null}
         </li>
     )
 }

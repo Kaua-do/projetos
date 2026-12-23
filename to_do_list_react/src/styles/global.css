@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.erro {
+    color: red;
+    font-size: 0.8em;
+}
+
+@keyframes tremer {
+    0%, 100% {
+        transform: translate(0);
+    }
+
+    25% {
+        transform: translate(-3px);
+    }
+
+    75% {
+        transform: translateX(3px);
+    }
+}

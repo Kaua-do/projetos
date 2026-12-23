@@ -6,22 +6,28 @@ import { requisicaoAPI } from "../services/api"
 
 export function TarefasProvider({children}) {
     const [tarefasCarregamentoErro, setTarefasCarregamentoErro] = useState("")
-
+    const [carregandoTarefas, setCarregandoTarefas] = useState(true)
     const {token, sessaoRef} = useUsuario()
-
     const [tarefas, dispatch] = useReducer(
         tarefasReducer,
         []
     )
+    const listaVazia = tarefas.length === 0
+    const [salvandoTarefa, setSalvandoTarefa] = useState(false)
+    const [adicionandoTarefa, setAdicionandoTarefa] = useState(false)
+    const [excluindoTarefa, setExcluindoTarefa] = useState(false)
 
     useEffect(() => {
         let ativo = true
         const controller = new AbortController()
 
+        setCarregandoTarefas(true)
+
         async function carregarTarefas() {
             if (!token) {
                 dispatch({ type: "LIMPAR_TAREFAS" })
                 setTarefasCarregamentoErro("")
+                setCarregandoTarefas(false)
                 return
             }
 
@@ -52,6 +58,10 @@ export function TarefasProvider({children}) {
                 ) {
                     setTarefasCarregamentoErro(erro.message)
                 }
+            } finally {
+                if (ativo && sessaoAtual === sessaoRef.current) {
+                    setCarregandoTarefas(false)
+                }
             }
         }
 
@@ -64,6 +74,8 @@ export function TarefasProvider({children}) {
     }, [token])
 
     async function adicionarTarefa(dados) {
+        setAdicionandoTarefa(true)
+
         const sessaoAtual = sessaoRef.current
 
         try {
@@ -95,11 +107,16 @@ export function TarefasProvider({children}) {
                 sucesso: false,
                 erro: erro.message
             }
+        } finally {
+            setAdicionandoTarefa(false)
         }
     }
 
     async function excluirTarefa(id) {
+        setExcluindoTarefa(true)
+
         if (id === "9e94b1c9-1842-4a89-8b69-db713238ba41") {
+            setExcluindoTarefa(false)
             return {
                 sucesso: false,
                 erro: 'Testando erro exclusão'
@@ -135,6 +152,8 @@ export function TarefasProvider({children}) {
                 sucesso: false,
                 erro: erro.message
             }
+        } finally {
+            setExcluindoTarefa(false)
         }
     }
 
@@ -184,6 +203,8 @@ export function TarefasProvider({children}) {
     }
 
     async function salvarTarefa(id, campo, novoValor) {
+        setSalvandoTarefa(true)
+        
         const sessaoAtual = sessaoRef.current
 
         try {
@@ -216,6 +237,8 @@ export function TarefasProvider({children}) {
                 sucesso: false,
                 erro: erro.message
             }
+        } finally {
+            setSalvandoTarefa(false)
         }
     }
 
@@ -256,7 +279,7 @@ export function TarefasProvider({children}) {
     }
 
     return (
-        <TarefasContext.Provider value={{ tarefas, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, dispatch}}>
+        <TarefasContext.Provider value={{ tarefas, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, dispatch, carregandoTarefas, listaVazia, salvandoTarefa, adicionandoTarefa, excluindoTarefa }}>
             {children}
         </TarefasContext.Provider>
     )

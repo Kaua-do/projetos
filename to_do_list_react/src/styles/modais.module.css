@@ -1,0 +1,200 @@
+
+
+.botoesmodal .cancelarmodal {
+    background-color: var(--cor-primaria);
+    color: white;
+    font-weight: 600;
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0px;
+    width: 95px;
+}
+
+.botoesmodal .excluir {
+    background-color: #DC2626;
+    color: white;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 5px;
+    max-width: 150px;
+}
+
+.excluirnovamente {
+    background-color: #DC2626;
+    color: white;
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 5px;
+    width: 150px;
+}
+
+.botoesmodal .excluir:hover, .excluirnovamente:hover {
+    background-color: #B91C1C;
+}
+
+.botoesmodal .excluir i {
+    color: white;
+}
+
+.cancelar:active, .cancelarmodal:active, .excluir:active, .excluirnovamente:active {
+    transform: scale(0.99);
+}
+
+#modalconfirmacao, #modalconfirmacaomultitarefas, #modalresultadotarefasdeletadas {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background-color: rgb(0 0 0 / 50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.conteudomodal {
+    width: 100%;
+    max-width: 415px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border-radius: 12px;
+}
+
+.conteudomodal h2 {
+    margin-top: 0px;
+}
+
+.tituloaviso i {
+    color: var(--cor-erro);
+}
+
+.tituloaviso {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: start;
+    gap: 10px;
+    font-size: 1.4em;
+    margin-bottom: 5px;
+}
+
+.conteudomodal > .carregamento {
+    width: 100%;
+    height: 20px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+#apagarfiltradas {
+    border: 1px solid var(--cor-borda);
+    background-color: #DC2626;
+    color: white;
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 5px;
+    margin-right: 8px;
+}
+
+#apagarfiltradas:hover {
+    background-color: #B91C1C;
+}
+
+.informacaotarefa {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 12px;
+    padding: 10px;
+    background-color: var(--cor-fundo);
+    margin-bottom: 8px;
+}
+
+.informacaotarefa .titulotarefa, .aviso {
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
+.informacaotarefa .titulotarefa {
+    color: var(--cor-texto);
+}
+
+.informacaotarefa .aviso {
+    font-size: 0.8em;
+    color: #172033;
+}
+
+.botoesmodal {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+}
+
+.titulotarefamodal {
+    font-weight: 700;
+}
+
+#modalexclusaoindividual {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background-color: rgb(0 0 0 / 50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.barra-fundo-progresso {
+    width: 100px;
+}
+
+.barracarregada {
+    position: relative;
+    height: 100%;
+    text-align: center;
+    background-color: #22c55e;
+}
+
+.barracarregamento {
+    width: 100%;
+    height: 40px;
+    color: green;
+}
+
+.divbarracarregamento {
+    text-align: center;
+    width: 100%;
+    height: 20px;
+    border: 1px solid black;
+    border-radius: 6px;
+    margin: 8px 0px;
+}
+
+.porcentagem {
+    position: absolute;
+    top: 2px;
+    left: 177px;
+    z-index: 10;
+
+}
+
+.mensagemconfirmacao {
+    font-size: 0.9em;
+}
+
+.iconexcluir {
+    color: white;
+    margin-right: 3px;
+}
+
+.iconcancelar {
+    color: white;
+    margin-right: 3px;
+}
+
+.iconalerta {
+    color: red;
+}

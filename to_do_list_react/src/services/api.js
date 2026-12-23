@@ -1,9 +1,7 @@
-const API_URL = "http://127.0.0.1:8000"
-
 export async function requisicaoAPI(requisicao) {
     const {endpoint, metodo, dados, token, formulario=false, signal} = requisicao
 
-    const url = `${API_URL}${endpoint}`
+    const url = `${import.meta.env.VITE_API_URL}${endpoint}`
 
     const opcoes = {
         method: metodo,

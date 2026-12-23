@@ -1,6 +1,12 @@
 import { useTarefas } from "../context/useTarefas"
 import { useState, useMemo } from "react"
 import ListaTarefas from "./ListaTarefas"
+import { BarraProgresso } from "../components/ResumoTarefas"
+import { ResumoTarefas } from "../components/ResumoTarefas"
+import estilos from "../styles/tarefas.module.css"
+import estilosmodal from "../styles/modais.module.css"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faCirclePlus, faFilter, faArrowDownShortWide, faArrowUpShortWide, faDumpster, faArrowRotateRight, faList, faTrash, faX, faTriangleExclamation, faChartSimple} from "@fortawesome/free-solid-svg-icons"
 
 const filtrosPadrao = {
     status: "todas",
@@ -13,7 +19,7 @@ const filtrosPadrao = {
 
 export function Inicio() {
 
-    const {adicionarTarefa, excluirTarefa, tarefas} = useTarefas()
+    const {adicionarTarefa, excluirTarefa, tarefas, adicionandoTarefa, excluindoTarefa} = useTarefas()
 
     const [titulo, setTitulo] = useState("")
     const [descricao, setDescricao] = useState("")
@@ -40,9 +46,17 @@ export function Inicio() {
     const [tarefaParaExcluir, setTarefaParaExcluir] = useState(null)
     const [limparEdicaoAtual, setLimparEdicaoAtual] = useState(false)
     const [erroExclusaoIndividual, setErroExclusaoIndividual] = useState("")
-    const [exclucaoindividualativa, setExclusaoIndividualAtiva] = useState(false)
-    const [exclusaoEmMassaAtiva, setExclusaoEmMassaAtiva] = useState(false)
-    const [criacaoEmProcesso, setCriacaoEmProcesso] = useState(false)
+    const [tarefasProcessadasParaExclusao, setTarefasProcessadasParaExclusao] = useState(0)
+    const [totalTarefasParaExclusao, setTotalTarefasParaExclusao] = useState(0)
+
+    const [estadoFiltroStatus, setEstadoFiltroStatus] = useState(false)
+    const [estadoFiltroPrioridade, setEstadoFiltroPrioridade] = useState(false)
+    const [estadoFiltroDataCriacao, setEstadoFiltroDataCriacao] = useState(false)
+    const [estadoFiltroDataConclusao, setEstadoFiltroDataConclusao] = useState(false)
+    const [estadoFiltroOrdenarPor, setEstadoFiltroOrdenarPor] = useState(true)
+    const [estadoFiltroOrdem, setEstadoFiltroOrdem] = useState(true)
+
+    const [mostrarGraficos, setMostrarGraficos] = useState(true)
 
     const tarefasFiltradasEOrdenadas = useMemo(() => {
         const dias = {
@@ -131,14 +145,10 @@ export function Inicio() {
                             return ordemPrioridade[a.prioridade] - ordemPrioridade[b.prioridade]
                         })
                         
-                        
-
                     case 'maior':
                         return tarefasFiltradas.sort((a, b) => {
                             return ordemPrioridade[b.prioridade] - ordemPrioridade[a.prioridade]}
                         )
-
-                        
 
                     default:
                         return tarefasFiltradas 
@@ -279,8 +289,17 @@ export function Inicio() {
             return
         }
 
-        setExclusaoIndividualAtiva(false)
         setTarefaParaExcluir(null)
+    }
+
+    function barraProcessoExclusaoEmMassa() {
+        const porcentagem = totalTarefasParaExclusao > 0 ? (tarefasProcessadasParaExclusao / totalTarefasParaExclusao) * 100 : 0
+        
+        return (
+            <div className={estilosmodal.barracarregada} style={{width: `${Math.round(porcentagem)}%`}}>
+                <span className={estilosmodal.porcentagem}>{Math.round(porcentagem)}%</span>
+            </div>
+        )
     }
 
     async function excluirEmMassa(idsTarefas) {
@@ -295,7 +314,13 @@ export function Inicio() {
             if (!resposta.sucesso) {
                 falhas.push(id)
             }
+
+            setTarefasProcessadasParaExclusao(prev => prev + 1)
         }
+
+        setTotalTarefasParaExclusao(0)
+
+        setTarefasProcessadasParaExclusao(0)
 
         setFalhasTarefasExclusao(falhas)
 
@@ -306,34 +331,32 @@ export function Inicio() {
             setFalhasTarefasExclusao([])
         }
 
-        setExclusaoEmMassaAtiva(false)
         setModalAberta(false)
-
     }
     
     return (
         <div>
             {tarefaParaExcluir && (
-                <div id="modalexclusaoindividual">
-                <div className="conteudomodal">
-                    <h2 className="tituloaviso">Tem certeza que deseja excluir esta tarefa?<i className="fa-solid fa-triangle-exclamation"></i></h2>
-                    <div className="informacaotarefa">
-                        <p className="titulotarefamodal">{tarefaParaExcluir.titulo}</p>
-                        <p className="aviso">Está ação não poderá ser desfeita.</p>
+                <div id={estilosmodal.modalexclusaoindividual}>
+                <div className={estilosmodal.conteudomodal}>
+                    <h2 className={estilosmodal.tituloaviso}>Tem certeza que deseja excluir esta tarefa?<FontAwesomeIcon icon={faTriangleExclamation} className={estilosmodal.iconalerta} /></h2>
+                    <div className={estilosmodal.informacaotarefa}>
+                        <p className={estilosmodal.titulotarefamodal}>{tarefaParaExcluir.titulo}</p>
+                        <p className={estilosmodal.aviso}>Está ação não poderá ser desfeita.</p>
                     </div>
                     {erroExclusaoIndividual && (
                         <p className="erro">{erroExclusaoIndividual}</p>
                     )}
-                    <div className="botoesmodal">
-                        <button className="cancelarmodal" onClick={() => {
+                    <div className={estilosmodal.botoesmodal}>
+                        <button className={estilosmodal.cancelarmodal} onClick={() => {
                             setTarefaParaExcluir(null)
                             setErroExclusaoIndividual("")
-                        }}>Cancelar</button>
-                        <button disabled={exclucaoindividualativa} className="excluir" onClick={() => {
-                            setExclusaoIndividualAtiva(true)
+                        }}><FontAwesomeIcon icon={faX} className={estilosmodal.iconcancelar} />Cancelar</button>
+                        <button disabled={excluindoTarefa} className={estilosmodal.excluir} onClick={() => {
                             confirmarExclusaoIndividual()
                         }}>
-                            {erroExclusaoIndividual ? "Tentar novamente" : "Excluir"}
+                            <FontAwesomeIcon icon={faTrash} className={estilosmodal.iconexcluir} />
+                            {erroExclusaoIndividual ? "Tentar novamente" : excluindoTarefa ? "Excluindo..." : "Excluir"}
                         </button>
                     </div>
                 </div>
@@ -341,71 +364,83 @@ export function Inicio() {
             )}
             
             {modalTentarNovamenteAberta && (
-                <div id="modalresultadotarefasdeletadas">
-                    <div className="conteudomodal">
-                        <h2 className="tituloaviso">Não foi possível exluir todas as tarefas.<i className="fa-solid fa-triangle-exclamation"></i> </h2>
+                <div id={estilosmodal.modalresultadotarefasdeletadas}>
+                    <div className={estilosmodal.conteudomodal}>
+                        <h2 className={estilosmodal.tituloaviso}>Não foi possível exluir todas as tarefas.<FontAwesomeIcon icon={faTriangleExclamation} className={estilosmodal.iconalerta} /></h2>
 
-                        <p className="mensagemconfirmacao">Deseja tentar novamente?</p>
+                        <p className={estilosmodal.mensagemconfirmacao}>Deseja tentar novamente?</p>
 
-                        <div className="informacaotarefa">
-                            <p className="aviso">{tarefasFalhasExclusao.length} tarefas não foram exluidas.</p>
+                        <div className={estilosmodal.informacaotarefa}>
+                            <p className={estilosmodal.aviso}>{tarefasFalhasExclusao.length} tarefas não foram exluidas.</p>
                         </div>
 
-                        <div className="carregamento oculto">
-                            <div className="divporcentagem"><span className="porcentagem">0%</span></div>
-                            <div className="divbarracarregamento"></div>
-                        </div>
+                        {excluindoTarefa && (
+                            <div className={estilosmodal.divbarracarregamento}>
+                                {barraProcessoExclusaoEmMassa()}
+                           </div> 
+                        )}
 
-                        <div className="botoesmodal">
-                            <button className="cancelarmodal" onClick={cancelarExclusaoEmMassa}>Cancelar</button>
-                            <button disabled={exclusaoEmMassaAtiva} className="excluirnovamente" onClick={() => excluirEmMassa(tarefasFalhasExclusao)}><i className="fa-solid fa-arrows-rotate"></i> Tentar novamente</button>
+                        <div className={estilosmodal.botoesmodal}>
+                            <button className={estilosmodal.cancelarmodal} onClick={cancelarExclusaoEmMassa}><FontAwesomeIcon icon={faX} className={estilosmodal.iconcancelar} />Cancelar</button>
+                            <button disabled={excluindoTarefa} className={estilosmodal.excluirnovamente} onClick={() => {
+                                setTotalTarefasParaExclusao(tarefasFalhasExclusao.length)
+                                excluirEmMassa(tarefasFalhasExclusao)
+                                }}><FontAwesomeIcon icon={faTrash} className={estilosmodal.iconexcluir} />{excluindoTarefa ? "Excluindo..." : "Tentar novamente"}</button>
                         </div>
                     </div>
                 </div>
             )}
             
             {modalAberta && (
-               <div id="modalconfirmacao">
-                    <div className="conteudomodal">
-                        <h2 className="tituloaviso">Excluir tarefas?<i className="fa-solid fa-triangle-exclamation"></i></h2>
+               <div id={estilosmodal.modalconfirmacao}>
+                    <div className={estilosmodal.conteudomodal}>
+                        <h2 className={estilosmodal.tituloaviso}>Excluir tarefas?<FontAwesomeIcon icon={faTriangleExclamation} className={estilosmodal.iconalerta} /></h2>
 
-                        <p className="mensagemconfirmacao">Tem que certeza que deseja excluir essas tarefas ?</p>
+                        <p className={estilosmodal.mensagemconfirmacao}>Tem que certeza que deseja excluir essas tarefas ?</p>
 
-                        <div className="informacaotarefa">
-                            <h3 className="titulotarefa">{tipoExclusaoEmMassa === "selecao" ? tarefasSelecionadas.length : tarefasFiltradasEOrdenadas.length} tarefas serão excluidas.</h3>
-                            <p className="aviso">Está ação não pode ser desfeita.</p>
+                        <div className={estilosmodal.informacaotarefa}>
+                            <h3 className={estilosmodal.titulotarefa}>{tipoExclusaoEmMassa === "selecao" ? tarefasSelecionadas.length : tarefasFiltradasEOrdenadas.length} tarefas serão excluidas.</h3>
+                            <p className={estilosmodal.aviso}>Está ação não pode ser desfeita.</p>
                         </div>
 
-                        <div className="botoesmodal">
-                            <button className="cancelarmodal" onClick={() => {
+                        {excluindoTarefa && (
+                            <div className={estilosmodal.divbarracarregamento}>
+                                {barraProcessoExclusaoEmMassa()}
+                           </div> 
+                        )}
+
+                        <div className={estilosmodal.botoesmodal}>
+                            <button className={estilosmodal.cancelarmodal} onClick={() => {
                                 setModalAberta(false) 
 
                                 if (tipoExclusaoEmMassa === "selecao") {
                                     cancelarSelecao() 
                                 }
-                            }}>Cancelar</button>
-                            <button disabled={exclusaoEmMassaAtiva} className="excluir" onClick={() => {
+                            }}><FontAwesomeIcon icon={faX} className={estilosmodal.iconcancelar} />Cancelar</button>
+                            <button disabled={excluindoTarefa} className={estilosmodal.excluir} onClick={() => {
                                 if (tipoExclusaoEmMassa === "selecao") {
+                                    setTotalTarefasParaExclusao(tarefasSelecionadas.length)
                                     excluirEmMassa(tarefasSelecionadas)
                                     cancelarSelecao()
                                 }
 
                                 if (tipoExclusaoEmMassa === "filtradas") {
+                                    setTotalTarefasParaExclusao(tarefasFiltradasEOrdenadas.length)
                                     excluirEmMassa(
                                         tarefasFiltradasEOrdenadas.map(tarefa => tarefa.id)
                                     )
                                 }
 
-                            }}>Excluir</button>
+                            }}><FontAwesomeIcon icon={faTrash} className={estilosmodal.iconexcluir} />{excluindoTarefa ? "Excluindo..." : "Excluir"}</button>
                         </div>
                     </div>
                 </div> 
             )}
             
-            <div id="areacriacao">
-                <i className="fa-solid fa-circle-plus icon"></i>
-                <span className="nomearea">Nova tarefa</span>
-                <div className="campo">
+            <div id={estilos.areacriacao}>
+                <FontAwesomeIcon icon={faCirclePlus} className={estilos.iconnovatarefa}/>
+                <span className={estilos.nomearea}>Nova tarefa</span>
+                <div className={estilos.campo}>
                     <input value={titulo} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
                             tentarAdicionarTarefa()
@@ -413,17 +448,17 @@ export function Inicio() {
                     }} onChange={(evento) => {
                         setTitulo(evento.target.value)
                         setErrosCampos(anterior => ({...anterior, titulo: ""}))
-                        }} type="text" id="titulocriacao" maxLength="20" placeholder="Título da tarefa"/>
-                    <div id="mensagenstitulocriacao">
-                        <div className="div-erro">
-                            {errosCampos.titulo ? <p id="errotitulo" className="erro">{errosCampos.titulo}</p> : null}
+                        }} type="text" id={estilos.titulocriacao} maxLength="20" placeholder="Título da tarefa"/>
+                    <div id={estilos.mensagenstitulocriacao}>
+                        <div>
+                            {errosCampos.titulo ? <p id={estilos.errotitulo} className="erro">{errosCampos.titulo}</p> : null}
                         </div>
-                        <div className="div-contador">
-                            <p className={titulo.length === 20 ? "erro" : "contadortitulo"}>{titulo.length}/20</p>
+                        <div>
+                            <p className={titulo.length === 20 ? "erro" : estilos.contadortitulo}>{titulo.length}/20</p>
                         </div>
                     </div>
                 </div>
-                <div className="campo">
+                <div className={estilos.campo}>
                     <textarea value={descricao} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
                             tentarAdicionarTarefa()
@@ -431,17 +466,17 @@ export function Inicio() {
                     }} onChange={(evento) => {
                         setDescricao(evento.target.value)
                         setErrosCampos(anterior => ({...anterior, descricao: ""}))
-                        }} id="descricaocriacao" maxLength="150" placeholder="Descrição (Opicional)"></textarea>
-                    <div id="mensagensdescricaocriacao">
-                        <div className="div-erro">
-                            {errosCampos.descricao ? <p id="errodescricao" className="erro">{errosCampos.descricao}</p> : null}
+                        }} id={estilos.descricaocriacao} maxLength="150" placeholder="Descrição (Opicional)"></textarea>
+                    <div id={estilos.mensagensdescricaocriacao}>
+                        <div>
+                            {errosCampos.descricao ? <p id={estilos.errodescricao} className="erro">{errosCampos.descricao}</p> : null}
                         </div>
-                        <div className="div-contador">
-                            <p className={descricao.length === 150 ? "erro" : "contadordescricao"}>{descricao.length}/150</p>
+                        <div>
+                            <p className={descricao.length === 150 ? "erro" : estilos.contadordescricao}>{descricao.length}/150</p>
                         </div>
                     </div>
                 </div>
-                <div className="campo data">
+                <div className={estilos.data}>
                     <p>Prazo (Opicional)</p>
                     <input value={data_prazo} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
@@ -450,50 +485,68 @@ export function Inicio() {
                     }} onChange={(evento) => {
                         setData_Prazo(evento.target.value)
                         setErrosCampos(anterior => ({...anterior, data_prazo: ""}))
-                        }} type="date" id="data"/>
-                    {errosCampos.data_prazo ? <span id="msgerrodata" className="erro">{errosCampos.data_prazo}</span> : null}
+                        }} type="date" id={estilos.data}/>
+                    {errosCampos.data_prazo ? <span id={estilos.msgerrodata} className="erro">{errosCampos.data_prazo}</span> : null}
                 </div>
                 {apiErroCriacao ? <span className="erro">{apiErroCriacao}</span> : null}
-                <button disabled={modoSelecao ? modoSelecao : criacaoEmProcesso ? criacaoEmProcesso : false} onClick={tentarAdicionarTarefa} id="adicionar">Adicionar</button>
+                <button disabled={modoSelecao ? modoSelecao : adicionandoTarefa ? adicionandoTarefa : false} onClick={tentarAdicionarTarefa} id={estilos.adicionar}>{adicionandoTarefa ? "Adicionando..." : "Adicionar"}</button>
             </div>
 
-            <div id="filtros" className={aberto ? aberto : null}>
-                <div className="elementosiniciais">
-                    <span className="elementovisualfunil"><i className="fa-solid fa-filter icon"></i></span>
-                    <div className="elementos">
-                        <span className="nomearea">Filtros</span>
-                        <div><button id="mostrarfiltros" className="botaofiltro" onClick={() => aberto ? setAberto("") : setAberto("aberto")}><i className="fa-solid fa-arrow-down-wide-short"></i> Filtros</button></div>
+            <div id={estilos.containergraficos}>
+                <div className={estilos.divelementosgraficos}>
+                    <span className={estilos.nomearea}>
+                        <FontAwesomeIcon icon={faChartSimple} className={estilos.icongraficos} />
+                        Gráficos
+                    </span>
+                    <button onClick={() => setMostrarGraficos(mostrarGraficos => !mostrarGraficos)} className={estilos.botaograficos}> {mostrarGraficos ? <FontAwesomeIcon icon={faArrowUpShortWide} /> : <FontAwesomeIcon icon={faArrowDownShortWide} />} Gráficos</button>
+                </div>
+                <div style={{height: mostrarGraficos ? "150px" : "0px"}} className={estilos.divgraficos}>
+                        <div className={`${estilos.graficos} ${mostrarGraficos ? estilos.aberta : ""}`}>
+                            <ResumoTarefas />
+                        </div>
+                </div>
+            </div>
+
+            <div id={estilos.filtros} className={aberto ? aberto : null}>
+                <div className={estilos.elementosiniciais}>
+                    <span className={estilos.elementovisualfunil}><FontAwesomeIcon icon={faFilter} className={estilos.iconfiltros} /></span>
+                    <div className={estilos.elementos}>
+                        <span className={estilos.nomearea}>Filtros</span>
+                        <div><button id={estilos.mostrarfiltros} className={estilos.botaofiltro} onClick={() => aberto ? setAberto("") : setAberto(estilos.aberto)}>{aberto ? <FontAwesomeIcon icon={faArrowUpShortWide} /> : <FontAwesomeIcon icon={faArrowDownShortWide} />} Filtros</button></div>
                     </div>
                 </div>
-                <div id="agrupadorelementosfiltro" className={aberto ? aberto : null}>
-                    <div id="containerfiltros" >
-                        <div id="colunaum">
-                            <div id="status">
-                                <p className="nomearea">Status:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                <div id={estilos.agrupadorelementosfiltro} className={aberto ? aberto : null}>
+                    <div id={estilos.containerfiltros} >
+                        <div id={estilos.colunaum}>
+                            <div id={estilos.status}>
+                                <p className={estilos.nomearea}>Status:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroStatus ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     setFiltros(anterior => ({...anterior, status: evento.target.value}))
-                                }} value={filtros.status} id="selectstatusfiltros">
+                                    {evento.target.value !== "todas" ? setEstadoFiltroStatus(true) : setEstadoFiltroStatus(false)}
+                                }} value={filtros.status}>
                                     <option value="todas">Todas</option>
                                     <option value="concluidas">Concluídas</option>
                                     <option value="pendentes">Pendentes</option>
                                 </select>
                             </div>
-                            <div id="prioridade">
-                                <p className="nomearea">Prioridade:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                            <div id={estilos.prioridade}>
+                                <p className={estilos.nomearea}>Prioridade:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroPrioridade ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     setFiltros(anterior => ({...anterior, prioridade: evento.target.value}))
-                                }} value={filtros.prioridade} id="selectprioridadefiltros">
+                                    {evento.target.value !== "todas" ? setEstadoFiltroPrioridade(true) : setEstadoFiltroPrioridade(false)}
+                                }} value={filtros.prioridade}>
                                     <option value="todas">Todas</option>
                                     <option value="alta">Alta</option>
                                     <option value="media">Média</option>
                                     <option value="baixa">Baixa</option>
                                 </select>
                             </div>
-                            <div id="datacriacao">
-                                <p className="nomearea">Data de Criação:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                            <div id={estilos.datacriacao}>
+                                <p className={estilos.nomearea}>Data de Criação:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroDataCriacao ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     setFiltros(anterior => ({...anterior, data_criacao: evento.target.value}))
-                                }} value={filtros.data_criacao} id="selectcriacaofiltros">
+                                    {evento.target.value !== "todas" ? setEstadoFiltroDataCriacao(true) : setEstadoFiltroDataCriacao(false)}
+                                }} value={filtros.data_criacao}>
                                     <option value="todas">Todas</option>
                                     <option value="setedias">Últimos 7 dias</option>
                                     <option value="trintadias">Últimos 30 dias</option>
@@ -501,33 +554,35 @@ export function Inicio() {
                                 </select>
                             </div>
                         </div>
-                        <div id="colunadois">
-                            <div id="dataconclusao">
-                                <p className="nomearea">Data de Conclusão:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                        <div id={estilos.colunadois}>
+                            <div id={estilos.dataconclusao}>
+                                <p className={estilos.nomearea}>Data de Conclusão:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroDataConclusao ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     setFiltros(anterior => ({...anterior, data_conclusao: evento.target.value}))
-                                }} value={filtros.data_conclusao} id="selectconclusaofiltros">
+                                    {evento.target.value !== "todas" ? setEstadoFiltroDataConclusao(true) : setEstadoFiltroDataConclusao(false)}
+                                }} value={filtros.data_conclusao}>
                                     <option value="todas">Todas</option>
                                     <option value="setedias">Últimos 7 dias</option>
                                     <option value="trintadias">Últimos 30 dias</option>
                                     <option value="noventadias">Últimos 90 dias</option>
                                 </select>
                             </div>
-                            <div id="ordenarpor">
-                                <p className="nomearea">Ordenar por:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                            <div id={estilos.ordenarpor}>
+                                <p className={estilos.nomearea}>Ordenar por:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroOrdenarPor ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     const campo = evento.target.value
 
                                     setFiltros(anterior => ({
                                         ...anterior,
                                         ordenar_por: campo,
                                         ordem:
-                                            campo === "nenhum" ? "nenhum" :
-                                            campo === "prioridade" ? "menor" :
-                                            campo === "criacao" || campo === "conclusao" ? "recente" :
-                                            "pendentes"
+                                            campo === "nenhum" ? ("nenhum", setEstadoFiltroOrdem(false)) :
+                                            campo === "prioridade" ? ("menor", setEstadoFiltroOrdem(true)) :
+                                            campo === "criacao" || campo === "conclusao" ? ("recente", setEstadoFiltroOrdem(true)) :
+                                            ("pendentes", setEstadoFiltroOrdem(true))
                                     }))
-                                }} value={filtros.ordenar_por} id="selectordenarporfiltros">
+                                    {evento.target.value !== "nenhum" ? setEstadoFiltroOrdenarPor(true) : setEstadoFiltroOrdenarPor(false)}
+                                }} value={filtros.ordenar_por}>
                                     <option value="nenhum">Nenhum</option>
                                     <option value="status">Status</option>
                                     <option value="prioridade">Prioridade</option>
@@ -535,26 +590,27 @@ export function Inicio() {
                                     <option value="conclusao">Data de conclusão</option>
                                 </select>
                             </div>
-                            <div id="ordem">
-                                <p className="nomearea">Ordem:</p>
-                                <select disabled={modoSelecao} onChange={evento => {
+                            <div id={estilos.ordem}>
+                                <p className={estilos.nomearea}>Ordem:</p>
+                                <select className={estilos.selectfiltros} id={estadoFiltroOrdem ? estilos.ativo : ""} disabled={modoSelecao} onChange={evento => {
                                     setFiltros(anterior => ({...anterior, ordem: evento.target.value}))
-                                }} value={filtros.ordem} id="selectordemfiltros">
+                                    {evento.target.value !== "nenhum" ? setEstadoFiltroOrdem(true) : setEstadoFiltroOrdem(false)}
+                                }} value={filtros.ordem}>
                                     {filtros.ordenar_por === "nenhum" ? (<option value="nenhum">Nenhum</option>) 
                                         : filtros.ordenar_por === "prioridade" ? (
                                             <>
-                                                <option className="opcum" value="menor">Menor</option>
-                                                <option className="opcdois" value="maior">Maior</option>
+                                                <option className={estilos.opcum} value="menor">Menor</option>
+                                                <option className={estilos.opcdois} value="maior">Maior</option>
                                             </>
                                         ) : filtros.ordenar_por === "criacao" || filtros.ordenar_por === "conclusao" ? (
                                             <>
-                                                <option className="opcum" value="recente">Mais recente</option>
-                                                <option className="opcdois" value="antigo">Mais antiga</option>
+                                                <option className={estilos.opcum} value="recente">Mais recente</option>
+                                                <option className={estilos.opcdois} value="antigo">Mais antiga</option>
                                             </>
                                         ) : (
                                             <>
-                                                <option className="opcum" value="pendentes">Pendentes</option>
-                                                <option className="opcdois" value="concluidas">Concluídas</option>
+                                                <option className={estilos.opcum} value="pendentes">Pendentes</option>
+                                                <option className={estilos.opcdois} value="concluidas">Concluídas</option>
                                             </>
                                         )
                                     }
@@ -562,46 +618,51 @@ export function Inicio() {
                             </div>
                         </div>
                     </div>
-                    <div id="divreset" >
+                    <div id={estilos.divreset} >
                         <button disabled={modoSelecao} onClick={() => {
                             setModalAberta(true)
                             setTipoExclusaoEmMassa("filtradas")
-                            }} id="apagarfiltradas">
-                            <i className="fa-solid fa-dumpster"></i> Apagar filtradas</button>
-                        <button disabled={modoSelecao} onClick={() => setFiltros(filtrosPadrao)} id="resetarfiltros">
-                            <i className="fa-solid fa-arrows-rotate"></i> Resetar
+                            }} id={estilos.apagarfiltradas}>
+                            <FontAwesomeIcon icon={faDumpster} /> Apagar filtradas</button>
+                        <button disabled={modoSelecao} onClick={() => setFiltros(filtrosPadrao)} id={estilos.resetarfiltros}>
+                            <FontAwesomeIcon icon={faArrowRotateRight} /> Resetar
                         </button>
                     </div>
                 </div>
             </div>
             
-            <div id="mostrarestadotarefa"></div>
-            <div id="divlista">
+            <div id={estilos.mostrarestadotarefa}></div>
+            <div id={estilos.divlista}>
                 
-                <div className="elementoslista">
-                    <div className="intermedirariaelementoslista">
-                        <span className="nomearea">Lista de tarefas</span>
+                <div className={estilos.elementoslista}>
+                    <div className={estilos.intermedirariaelementoslista}>
+                        <div style={{display: "flex", width: "100%", alignItems: "center"}}>
+                            <FontAwesomeIcon icon={faList} className={estilos.iconlista}/>
+                            <span className={estilos.nomearea}>Lista de tarefas</span>
+                        </div>
                         
-                        <button className="menuselecao" onClick={() => {
+                        <button className={estilos.menuselecao} onClick={() => {
                             {modoSelecao ? null : setMenuSelecaoAberto(anterior => !anterior)}
                             }}>Menu</button>
                         
-                        <div className={`divselecionartarefas ${menuSelecaoAberto ? "aberto" : ""}`}>
-                            <div className="intermediaria">
+                        <div id={estilos.divselecionartarefas} className={menuSelecaoAberto ? estilos.aberto : ""}>
+                            <div className={estilos.intermediaria}>
                                 {!modoSelecao && (
-                                    <button onClick={ativarModoSelecao}>
+                                    <button className={estilos.botaoselecionartarefas} onClick={ativarModoSelecao}>
                                         Selecionar tarefas
                                     </button>
                                 )}
                                 {modoSelecao && (
                                     <>
-                                        <button onClick={() => {
+                                        <button className={estilos.botaoexcluirselecionadas} onClick={() => {
                                             {tarefasSelecionadas.length > 0 ? setModalAberta(true) : null}
                                             setTipoExclusaoEmMassa("selecao")
                                         }}>
-                                            Excluir selecionadas
+                                            <FontAwesomeIcon icon={faTrash} className={estilos.iconexcluir}/>
+                                            Excluir
                                         </button>
-                                        <button onClick={cancelarSelecao}>
+                                        <button className={estilos.botaocancelarselecionadas} onClick={cancelarSelecao}>
+                                            <FontAwesomeIcon icon={faX} className={estilos.iconcancelar}/>
                                             Cancelar
                                         </button>
                                     </>

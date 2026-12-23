@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import {ItemTarefa} from "../components/ItemTarefa";
 import {useTarefas} from "../context/useTarefas";
+import estilos from "../styles/tarefas.module.css"
 
 function ListaTarefas({
     modoSelecao,
@@ -13,7 +14,7 @@ function ListaTarefas({
     setLimparEdicaoAtual,
     pegarDataAtual
 }) {
-    const {alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro} = useTarefas()
+    const {alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, carregandoTarefas, listaVazia, salvandoTarefa} = useTarefas()
 
     const [menuAbertoId, setMenuAbertoId] = useState(null)
 
@@ -24,26 +25,26 @@ function ListaTarefas({
     
     const [textoEdicao, setTextoEdicao] = useState("")
 
+    const dadosEdicao = {
+        edicao,
+        textoEdicao,
+        setTextoEdicao
+    }
+
     const cancelarEdicao = useCallback(() => {
-            setErrosCampos({
-                titulo: "",
-                descricao: "",
-                data_prazo: ""
-            })
-
-            setEdicao({
-                id: null,
-                campo: null
-            })
-
-            setTextoEdicao("")
+        setErrosCampos({
+            titulo: "",
+            descricao: "",
+            data_prazo: ""
         })
 
-        const dadosEdicao = {
-            edicao,
-            textoEdicao,
-            setTextoEdicao
-        }
+        setEdicao({
+            id: null,
+            campo: null
+        })
+
+        setTextoEdicao("")
+    }, [])
 
     useEffect(() => {
         if (limparEdicaoAtual) {
@@ -63,6 +64,7 @@ function ListaTarefas({
         return () => {
             document.removeEventListener("click", fecharMenus)
         }
+    
     }, [])
 
     useEffect(() => {
@@ -103,16 +105,12 @@ function ListaTarefas({
         }
     }
 
-    
-
-    
-
     function iniciarEdicao(tarefa, campo) {
         setEdicao({
             id: tarefa.id,
             campo: campo
         })
-
+        
         setTextoEdicao(tarefa[campo] ?? "")
     }
 
@@ -181,8 +179,6 @@ function ListaTarefas({
         setTextoEdicao("")
     }
 
-    
-
     async function tentarAlterarPrioridade(id, novaPrioridade) {
         setApiErroTarefa({
             id: "",
@@ -201,9 +197,9 @@ function ListaTarefas({
 
     return (
         <div>
-            {tarefasCarregamentoErro ? <span>{tarefasCarregamentoErro}</span> : null}
-            
-            <ul id="lista">
+            {carregandoTarefas ? <span>Carregando tarefas...</span> : tarefasCarregamentoErro ? <span>{tarefasCarregamentoErro}</span> : listaVazia ? <span>Nenhuma tarefa criada.</span> : null}
+
+            <ul id={estilos.lista}>
                 {tarefasFiltradasEOrdenadas.map((tarefa) => (
                     <ItemTarefa
                         key={tarefa.id}
@@ -223,6 +219,7 @@ function ListaTarefas({
                         setTarefaParaExcluir={setTarefaParaExcluir}
                         menuAbertoId={menuAbertoId}
                         setMenuAbertoId={setMenuAbertoId}
+                        salvandoTarefa={salvandoTarefa}
                     />
                 ))}
             </ul>
