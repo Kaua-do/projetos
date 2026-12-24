@@ -20,7 +20,9 @@ export function ItemTarefa({
     setTarefaParaExcluir,
     menuAbertoId,
     setMenuAbertoId,
-    salvandoTarefa
+    salvandoTarefa,
+    tarefaRecemCriada,
+    setTarefaRecemCriada
 }) {
 
     const {edicao, textoEdicao, setTextoEdicao} = dadosEdicao
@@ -42,6 +44,14 @@ export function ItemTarefa({
             inputEdicao.current.focus()
         }
     }, [edicao, tarefa.id])
+
+    useEffect(() => {
+        if (tarefaRecemCriada) {
+            setTimeout(() => {
+                setTarefaRecemCriada("")
+            }, 600);
+        }
+    }, [])
 
     function verificarPrazo(data) {
         const dataAtual = new Date()
@@ -65,7 +75,7 @@ export function ItemTarefa({
     }
         
     return (
-        <li id={estilos.tarefa} className={selecionada ? estilos.tarefamarcada : null} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
+        <li id={estilos.tarefa} className={tarefaRecemCriada && tarefaRecemCriada === tarefa.id ? `${estilos.novatarefa} ${estilos.animacao}` : selecionada ? estilos.tarefamarcada : null} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
             <div className={estilos.divcheckboxmenu}>
                 <input
                     id={estilos.checkbox}

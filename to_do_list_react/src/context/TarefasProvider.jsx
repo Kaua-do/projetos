@@ -17,6 +17,8 @@ export function TarefasProvider({children}) {
     const [adicionandoTarefa, setAdicionandoTarefa] = useState(false)
     const [excluindoTarefa, setExcluindoTarefa] = useState(false)
 
+    const [tarefaRecemCriada, setTarefaRecemCriada] = useState("")
+
     useEffect(() => {
         let ativo = true
         const controller = new AbortController()
@@ -97,6 +99,8 @@ export function TarefasProvider({children}) {
                 type: "ADICIONAR_TAREFA",
                 tarefa: novaTarefa
             })
+
+            setTarefaRecemCriada(novaTarefa.id)
 
             return {
                 sucesso: true
@@ -279,7 +283,7 @@ export function TarefasProvider({children}) {
     }
 
     return (
-        <TarefasContext.Provider value={{ tarefas, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, dispatch, carregandoTarefas, listaVazia, salvandoTarefa, adicionandoTarefa, excluindoTarefa }}>
+        <TarefasContext.Provider value={{ tarefas, adicionarTarefa, excluirTarefa, alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, dispatch, carregandoTarefas, listaVazia, salvandoTarefa, adicionandoTarefa, excluindoTarefa, tarefaRecemCriada, setTarefaRecemCriada }}>
             {children}
         </TarefasContext.Provider>
     )

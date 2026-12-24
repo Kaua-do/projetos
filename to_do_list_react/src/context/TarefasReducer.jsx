@@ -4,7 +4,7 @@ export function tarefasReducer(estadoAtual, acao) {
     }
 
     if (acao.type === "ADICIONAR_TAREFA") {
-        return [...estadoAtual, acao.tarefa]
+        return [acao.tarefa, ...estadoAtual]
     }
 
     if (acao.type === "EXCLUIR_TAREFA") {

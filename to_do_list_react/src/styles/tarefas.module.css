@@ -368,7 +368,7 @@
     transform: translateY(-5px);
     pointer-events: none;
 
-    tran3ition:
+    transition:
         opacity 360ms ease,
         transform 360ms ease,
         visibility 360ms ease;
@@ -406,10 +406,10 @@
 }
 
 .divopcao button {
-    transi3ion:
-        background-color 380ms ease,
-        color 380ms ease,
-        transform 380ms ease;
+    transition:
+        background-color 280ms ease,
+        color 280ms ease,
+        transform 280ms ease;
 }
 
 .divopcao button i {
@@ -1187,5 +1187,19 @@
     width: 100%;
     background-color: red;
     transition: height 360ms ease;
+}
+
+.novatarefa {
+    transform: translateY(-3px);
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 460ms ease, visibility 460ms ease, transform 460ms ease;
+}
+
+.novatarefa.animacao {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
 }
 

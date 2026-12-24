@@ -14,7 +14,7 @@ function ListaTarefas({
     setLimparEdicaoAtual,
     pegarDataAtual
 }) {
-    const {alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, carregandoTarefas, listaVazia, salvandoTarefa} = useTarefas()
+    const {alternarConclusao, salvarTarefa, alterarPrioridade, tarefasCarregamentoErro, carregandoTarefas, listaVazia, salvandoTarefa, tarefaRecemCriada, setTarefaRecemCriada} = useTarefas()
 
     const [menuAbertoId, setMenuAbertoId] = useState(null)
 
@@ -220,6 +220,8 @@ function ListaTarefas({
                         menuAbertoId={menuAbertoId}
                         setMenuAbertoId={setMenuAbertoId}
                         salvandoTarefa={salvandoTarefa}
+                        tarefaRecemCriada={tarefaRecemCriada}
+                        setTarefaRecemCriada={setTarefaRecemCriada}
                     />
                 ))}
             </ul>
