@@ -299,10 +299,6 @@ main {
     margin-right: 3px;
 }
 
-.iconlimparcampo {
-
-}
-
 @media (max-width: 600px) {
     #paginalogin {
         min-height: 100dvh;
@@ -310,11 +306,12 @@ main {
     }
 
     main {
+        display: flex;
+        flex-direction: column;
         width: 100%;
         max-width: 100%;
         min-height: 100dvh;
         height: auto;
-        border-radius: 0;
-        box-shadow: none;
+        background-color: var(--cor-fundo);
     }
 }
