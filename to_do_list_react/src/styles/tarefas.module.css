@@ -106,13 +106,11 @@
 }
 
 .dataprazoedicao {
-    font-size: 0.8em;
-}
-
-.dataprazoedicao {
     border: 1px solid var(--cor-borda);
     border-radius: 3px;
     background-color: var(--cor-superficie);
+    font-size: 0.8em;
+    padding: 2px;
 }
 
 .dataprazoedicao:focus {
@@ -169,7 +167,7 @@
     width: 200px;
     border-radius: 5px;
     border: 1px solid var(--cor-borda);
-    padding: 2px;
+    padding: 3px;
     background-color: var(--cor-superficie);
     color: var(--cor-texto);
     font-weight: 700;
@@ -230,15 +228,20 @@
     border-radius: 6px;
     background-color: var(--cor-fundo);
     padding: 2px;
+
+    max-height: 0;
+    overflow: hidden;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-5px);
     pointer-events: none;
 
     transition:
+    max-height 360ms ease,
         opacity 360ms ease,
         transform 360ms ease,
-        visibility 360ms ease;
+        visibility 360ms ease,
+        padding 360ms ease;
 }
 
 #containerfiltros div * {
@@ -351,8 +354,8 @@
     display: flex;
     justify-content: start;
     transform: scale(1.5);
-
     margin-bottom: 0px;
+    font-size: 0.8em;
 }
 
 .areamenu {
@@ -377,7 +380,16 @@
         visibility 360ms ease;
 }
 
-.divopcao.aberto, #divreset.aberto, #agrupadorelementosfiltro.aberto, #divselecionartarefas.aberto{
+.divopcao.aberto, #divreset.aberto, #divselecionartarefas.aberto{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#agrupadorelementosfiltro.aberto {
+    max-height: 500px;
+    padding: 2px;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);

@@ -195,13 +195,15 @@ export function ItemTarefa({
                                 }
                             }}
                         />
-                        <button disabled={modoSelecao} className={estilos.salvar} onClick={async () => {
-                            await tentarSalvarTarefa(tarefa.id, edicao.campo, textoEdicao)
-                            }}>
-                            <FontAwesomeIcon icon={faFloppyDisk} className={estilos.iconsave} />
-                            {salvandoTarefa ? "Salvando..." : "Salvar"}
-                        </button>
-                        <button disabled={modoSelecao} className={estilos.cancelar} onClick={cancelarEdicao}> <FontAwesomeIcon icon={faX} className={estilos.iconcancelaredicao} />Cancelar</button>
+                        <div>
+                            <button disabled={modoSelecao} className={estilos.salvar} onClick={async () => {
+                                await tentarSalvarTarefa(tarefa.id, edicao.campo, textoEdicao)
+                                }}>
+                                <FontAwesomeIcon icon={faFloppyDisk} className={estilos.iconsave} />
+                                {salvandoTarefa ? "Salvando..." : "Salvar"}
+                            </button>
+                            <button disabled={modoSelecao} className={estilos.cancelar} onClick={cancelarEdicao}> <FontAwesomeIcon icon={faX} className={estilos.iconcancelaredicao} />Cancelar</button>
+                        </div>
                     </div>
 
                     <div id={estilos.mensagensdescricao}>

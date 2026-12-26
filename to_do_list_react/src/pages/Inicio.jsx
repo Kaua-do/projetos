@@ -515,7 +515,7 @@ export function Inicio() {
                         <div><button id={estilos.mostrarfiltros} className={estilos.botaofiltro} onClick={() => aberto ? setAberto("") : setAberto(estilos.aberto)}>{aberto ? <FontAwesomeIcon icon={faArrowUpShortWide} /> : <FontAwesomeIcon icon={faArrowDownShortWide} />} Filtros</button></div>
                     </div>
                 </div>
-                <div id={estilos.agrupadorelementosfiltro} className={aberto ? aberto : null}>
+                <div id={estilos.agrupadorelementosfiltro} className={aberto}>
                     <div id={estilos.containerfiltros} >
                         <div id={estilos.colunaum}>
                             <div id={estilos.status}>
