@@ -106,11 +106,13 @@ main {
     display: flex;
     flex-direction: column;
     width: 400px;
-    height: 700px;
+    max-width: 100%;
+    min-height: 730px;
     background-color: var(--cor-fundo);
     border-radius: 30px;
     box-shadow: 0px 12px 35px rgb(23 32 51 / 12%);
     padding: 24px;
+    box-sizing: border-box;
 }
 
 .titulocadastro, .titulologin {
