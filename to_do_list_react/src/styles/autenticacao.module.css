@@ -106,7 +106,7 @@ main {
     display: flex;
     flex-direction: column;
     width: 400px;
-    height: 750px;
+    height: 678px;
     background-color: var(--cor-fundo);
     border-radius: 30px;
     box-shadow: 0px 12px 35px rgb(23 32 51 / 12%);
