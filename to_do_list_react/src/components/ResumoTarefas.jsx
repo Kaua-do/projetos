@@ -31,7 +31,7 @@ export function ResumoTarefas() {
 
             <div>
                 <div className={estilos.fundotarefastotal}>
-                    <div className={estilos.tarefastotal}></div>
+                    <div className={estilos.tarefastotal} style={{height: total < 1 ? "0%" : "100%"}}></div>
                 </div>
                 <span style={{color: "var(--cor-primaria)", fontWeight: "600"}}>Total: {total}</span>
             </div>

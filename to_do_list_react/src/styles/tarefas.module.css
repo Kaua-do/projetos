@@ -303,9 +303,9 @@
 
 .botaofiltro {
     font-size: 0.9em;
-    padding: 4px;
+    padding: 3px;
     border-radius: 8px;
-    width: 90px;
+    width: 100px;
     color: white;
     background-color: var(--cor-primaria);
     border: 1px solid var(--cor-borda);
@@ -456,7 +456,7 @@
     width: 100%;
 }
 
-.elementoslista .menuselecao{
+.elementoslista{
     text-align: center;
 }
 
@@ -696,16 +696,10 @@
 }
 
 .menuselecao {
-    width: 75px;
-    color: white;
-    background-color: var(--cor-primaria);
-    border: 1px solid var(--cor-borda);
-    border-radius: 6px;
-    padding: 2px;
-}
-
-.menuselecao:hover {
-    background-color: var(--cor-primaria-hover);
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid transparent;
+    font-size: 1.3em;
 }
 
 #ativo {
@@ -983,6 +977,7 @@
 #tarefa {
     padding: 8px;
     border: 1px solid var(--cor-borda);
+    font-size: 0.8em;
 }
 
 .barrafundo {
@@ -1102,15 +1097,16 @@
     align-items: center;
     height: 40px;
     padding: 10px 10px 0px 10px;
+    margin-bottom: 6px;
 }
 
 .botaograficos {
-    width: 90px;
+    width: 100px;
     background-color: var(--cor-primaria);
+    border: 1px solid var(--cor-borda);
     color: white;
-    border: 1px solid transparent;
     border-radius: 6px;
-    padding: 5px;
+    padding: 3px;
     font-size: 0.9em;
 }
 

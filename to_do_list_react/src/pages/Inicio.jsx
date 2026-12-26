@@ -643,7 +643,7 @@ export function Inicio() {
                         
                         <button className={estilos.menuselecao} onClick={() => {
                             {modoSelecao ? null : setMenuSelecaoAberto(anterior => !anterior)}
-                            }}>Menu</button>
+                            }}>⋮</button>
                         
                         <div id={estilos.divselecionartarefas} className={menuSelecaoAberto ? estilos.aberto : ""}>
                             <div className={estilos.intermediaria}>
