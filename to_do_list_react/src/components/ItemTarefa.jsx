@@ -129,7 +129,7 @@ export function ItemTarefa({
             {edicao.id === tarefa.id && edicao.campo === "titulo" ? (
                 <div className={estilos.divtitulo}>
                     <input
-                        className={estilos.titulo}
+                        className={`${estilos.titulo} ${errosCampos.titulo ? estilos.campoinvalidotarefa : ""}`}
                         ref={inputEdicao}
                         type="text"
                         maxLength={20}
@@ -177,7 +177,7 @@ export function ItemTarefa({
                 <div className={estilos.divdescricao}>
                     <div className={estilos.elementosdescricao}>
                         <textarea
-                            className={estilos.descricao}
+                            className={`${estilos.descricao} ${errosCampos.descricao ? estilos.campoinvalidotarefa : ""}`}
                             ref={inputEdicao}
                             type="text"
                             maxLength={150}
@@ -238,7 +238,7 @@ export function ItemTarefa({
             {edicao.id === tarefa.id && edicao.campo === "data_prazo" ? (
                 <div>
                     <input
-                        className={estilos.dataprazoedicao}
+                        className={`${estilos.dataprazoedicao} ${errosCampos.data_prazo ? estilos.campoinvalidotarefa : ""}`}
                         ref={inputEdicao}
                         type="date"
                         value={textoEdicao}

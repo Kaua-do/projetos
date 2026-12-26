@@ -7,20 +7,6 @@
     background-color: #7390EB;
 }
 
-@keyframes tremer {
-    0%, 100% {
-        transform: translate(0);
-    }
-
-    25% {
-        transform: translate(-3px);
-    }
-
-    75% {
-        transform: translateX(3px);
-    }
-}
-
 @keyframes girar {
     to {
         transform: rotate(360deg);
@@ -96,7 +82,7 @@
     animation: girar 0.8s linear infinite;
 }
 
-.campoinvalido-autenticacao {
+.campoinvalidoautenticacao {
     border-color: var(--cor-erro);
     box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
     animation: tremer 0.25s ease-in-out;

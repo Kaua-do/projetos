@@ -441,7 +441,7 @@ export function Inicio() {
                 <FontAwesomeIcon icon={faCirclePlus} className={estilos.iconnovatarefa}/>
                 <span className={estilos.nomearea}>Nova tarefa</span>
                 <div className={estilos.campo}>
-                    <input value={titulo} onKeyDown={(evento) => {
+                    <input className={errosCampos.titulo ? estilos.campoinvalidotarefa : ""} value={titulo} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
                             tentarAdicionarTarefa()
                         }
@@ -459,7 +459,7 @@ export function Inicio() {
                     </div>
                 </div>
                 <div className={estilos.campo}>
-                    <textarea value={descricao} onKeyDown={(evento) => {
+                    <textarea className={errosCampos.descricao ? estilos.campoinvalidotarefa : ""} value={descricao} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
                             tentarAdicionarTarefa()
                         }
@@ -478,7 +478,7 @@ export function Inicio() {
                 </div>
                 <div className={estilos.data}>
                     <p>Prazo (Opicional)</p>
-                    <input value={data_prazo} onKeyDown={(evento) => {
+                    <input className={errosCampos.data_prazo ? estilos.campoinvalidotarefa : ""} value={data_prazo} onKeyDown={(evento) => {
                         if (evento.key === 'Enter') {
                             tentarAdicionarTarefa()
                         }
