@@ -163,6 +163,10 @@
     font-weight: 700;
 }
 
+#descricao {
+    font-size: 0.9em;
+}
+
 .titulo {
     width: 200px;
     border-radius: 5px;
@@ -354,7 +358,6 @@
     display: flex;
     justify-content: start;
     transform: scale(1.2);
-    margin-bottom: 0px;
 }
 
 .areamenu {
@@ -795,8 +798,10 @@
 .divcheckboxmenu {
     display: flex;
     justify-content: space-between;
-    padding: 0px 6px 6px 6px;
+    padding: 0px 6px 6px 2px;
 }
+
+
 
 .botaomenutarefa {
     background-color: transparent;
@@ -1075,32 +1080,38 @@
 .iconprazovencido {
     color: red;
     margin-right: 4px;
+    transform: translateX(-1px);
 }
 
 .iconprazo {
     color: var(--cor-primaria);
     margin-right: 3px;
+    transform: translateX(-1px);
 }
 
 .iconprazopendente {
     color: orange;
     margin-right: 3px;
+    transform: translateX(-1px);
 }
 
 .iconprazovencehoje {
     color: #92400E;
     margin-right: 3px;
+    transform: translateX(-1px);
 }
 
 .iconprazoconcluido {
     color: #22c55e;
     margin-right: 3px;
+    transform: translateX(-1px);
 }
 
 .iconconcluido {
     color: #22c55e;
     margin-right: 3px;
     font-size: 0.9em;
+    transform: translateX(-1px);
 }
 
 .icongraficos {
