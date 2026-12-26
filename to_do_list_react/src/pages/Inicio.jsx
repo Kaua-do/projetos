@@ -58,6 +58,8 @@ export function Inicio() {
 
     const [mostrarGraficos, setMostrarGraficos] = useState(true)
 
+    const [temTarefasFiltrada, setTemTarefasFiltradas] = useState(false)
+
     const tarefasFiltradasEOrdenadas = useMemo(() => {
         const dias = {
             setedias: 7,
@@ -391,7 +393,7 @@ export function Inicio() {
                 </div>
             )}
             
-            {modalAberta && (
+            {modalAberta && tipoExclusaoEmMassa ? (
                <div id={estilosmodal.modalconfirmacao}>
                     <div className={estilosmodal.conteudomodal}>
                         <h2 className={estilosmodal.tituloaviso}>Excluir tarefas?<FontAwesomeIcon icon={faTriangleExclamation} className={estilosmodal.iconalerta} /></h2>
@@ -435,7 +437,7 @@ export function Inicio() {
                         </div>
                     </div>
                 </div> 
-            )}
+            ) : null }
             
             <div id={estilos.areacriacao}>
                 <FontAwesomeIcon icon={faCirclePlus} className={estilos.iconnovatarefa}/>
@@ -631,9 +633,7 @@ export function Inicio() {
                 </div>
             </div>
             
-            <div id={estilos.mostrarestadotarefa}></div>
             <div id={estilos.divlista}>
-                
                 <div className={estilos.elementoslista}>
                     <div className={estilos.intermedirariaelementoslista}>
                         <div style={{display: "flex", width: "100%", alignItems: "center"}}>
@@ -671,6 +671,7 @@ export function Inicio() {
                         </div>
                     </div>
                 </div>
+                <div id={estilos.mostrarestadotarefa}><span>{tarefasFiltradasEOrdenadas.length < 1 ? "Nenhuma tarefa corresponde aos filtros." : null}</span></div>
                 <ListaTarefas
                     modoSelecao={modoSelecao}
                     tarefasSelecionadas={tarefasSelecionadas}
