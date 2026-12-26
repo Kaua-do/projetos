@@ -173,7 +173,10 @@
     background-color: var(--cor-superficie);
     color: var(--cor-texto);
     font-weight: 700;
+    font-size: 0.8em;
 }
+
+
 
 .descricao {
     width: 200px;
@@ -579,14 +582,13 @@
 
 .salvar {
     font-size: 0.8em;
-    height: 22px;
     border-radius: 6px;
-    width: 95px;
     background-color: var(--cor-primaria);
     border: 1px solid var(--cor-borda);
     border-radius: 5px;
     color: white;
     font-weight: 600;
+    padding: 4px;
 }
 
 .divdata span {
@@ -922,9 +924,8 @@
     font-weight: 600;
     border: 1px solid var(--cor-borda);
     border-radius: 6px;
-    padding: 0px;
-    width: 95px;
-    height: 22px;
+    padding: 4px;
+    font-size: 0.8em;
 }
 
 .cancelar:hover, .cancelarmodal:hover {
