@@ -353,7 +353,7 @@
 #checkbox {
     display: flex;
     justify-content: start;
-    transform: scale(1.3);
+    transform: scale(1.2);
     margin-bottom: 0px;
 }
 
