@@ -302,3 +302,19 @@ main {
 .iconlimparcampo {
 
 }
+
+@media (max-width: 600px) {
+    #paginalogin {
+        min-height: 100dvh;
+        align-items: stretch;
+    }
+
+    main {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100dvh;
+        height: auto;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
