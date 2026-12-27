@@ -1,5 +1,5 @@
 import { useTarefas } from "../context/useTarefas"
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import ListaTarefas from "./ListaTarefas"
 import { BarraProgresso } from "../components/ResumoTarefas"
 import { ResumoTarefas } from "../components/ResumoTarefas"
@@ -24,6 +24,7 @@ export function Inicio() {
     const [titulo, setTitulo] = useState("")
     const [descricao, setDescricao] = useState("")
     const [data_prazo, setData_Prazo] = useState("")
+    const [prioridade, setPrioridade] = useState("media")
 
     const [errosCampos, setErrosCampos] = useState({
         titulo: "",
@@ -48,17 +49,13 @@ export function Inicio() {
     const [erroExclusaoIndividual, setErroExclusaoIndividual] = useState("")
     const [tarefasProcessadasParaExclusao, setTarefasProcessadasParaExclusao] = useState(0)
     const [totalTarefasParaExclusao, setTotalTarefasParaExclusao] = useState(0)
-
     const [estadoFiltroStatus, setEstadoFiltroStatus] = useState(false)
     const [estadoFiltroPrioridade, setEstadoFiltroPrioridade] = useState(false)
     const [estadoFiltroDataCriacao, setEstadoFiltroDataCriacao] = useState(false)
     const [estadoFiltroDataConclusao, setEstadoFiltroDataConclusao] = useState(false)
     const [estadoFiltroOrdenarPor, setEstadoFiltroOrdenarPor] = useState(true)
     const [estadoFiltroOrdem, setEstadoFiltroOrdem] = useState(true)
-
     const [mostrarGraficos, setMostrarGraficos] = useState(true)
-
-    const [temTarefasFiltrada, setTemTarefasFiltradas] = useState(false)
 
     const tarefasFiltradasEOrdenadas = useMemo(() => {
         const dias = {
@@ -244,7 +241,8 @@ export function Inicio() {
         const dados = {
             titulo: titulo.trim(),
             descricao: descricao.trim(),
-            data_prazo: data_prazo || null
+            data_prazo: data_prazo || null,
+            prioridade: prioridade
         }
         
         const resposta = await adicionarTarefa(dados)
@@ -259,6 +257,7 @@ export function Inicio() {
             setTitulo("")
             setDescricao("")
             setData_Prazo("")
+            setPrioridade("media")
         } else {
             setApiErroCriacao(resposta.erro)
         }
@@ -284,6 +283,7 @@ export function Inicio() {
     async function confirmarExclusaoIndividual() {
         setLimparEdicaoAtual(true) 
         setErroExclusaoIndividual("")
+
         const resposta = await excluirTarefa(tarefaParaExcluir.id)
 
         if (!resposta.sucesso) {
@@ -478,6 +478,16 @@ export function Inicio() {
                         </div>
                     </div>
                 </div>
+
+                <div className={estilos.campo}>
+                    <span style={{color: "var(--cor-texto-secundario)", fontSize: "0.8em"}}>Prioridade</span>
+                    <select disabled={modoSelecao} className={estilos.selectprioridade} value={prioridade} onChange={(evento) => setPrioridade(evento.target.value)}>
+                        <option value="baixa">Baixa</option>
+                        <option value="media">Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+
                 <div className={estilos.data}>
                     <p>Prazo (Opicional)</p>
                     <input className={errosCampos.data_prazo ? estilos.campoinvalidotarefa : ""} value={data_prazo} onKeyDown={(evento) => {

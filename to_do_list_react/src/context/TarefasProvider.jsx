@@ -16,8 +16,8 @@ export function TarefasProvider({children}) {
     const [salvandoTarefa, setSalvandoTarefa] = useState(false)
     const [adicionandoTarefa, setAdicionandoTarefa] = useState(false)
     const [excluindoTarefa, setExcluindoTarefa] = useState(false)
-
     const [tarefaRecemCriada, setTarefaRecemCriada] = useState("")
+    const [idParaAnimarTarefaParaExcluir, setIdParaAnimarTarefaParaExcluir] = useState(null)
 
     useEffect(() => {
         let ativo = true

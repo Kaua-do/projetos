@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import {ItemTarefa} from "../components/ItemTarefa";
 import {useTarefas} from "../context/useTarefas";
 import estilos from "../styles/tarefas.module.css"
+import { motion, AnimatePresence } from "framer-motion";
 
 function ListaTarefas({
     modoSelecao,
@@ -200,30 +201,49 @@ function ListaTarefas({
             {carregandoTarefas ? <span>Carregando tarefas...</span> : tarefasCarregamentoErro ? <span>{tarefasCarregamentoErro}</span> : listaVazia ? <span>Nenhuma tarefa criada.</span> : null}
 
             <ul id={estilos.lista}>
-                {tarefasFiltradasEOrdenadas.map((tarefa) => (
-                    <ItemTarefa
+                <AnimatePresence>
+                    {tarefasFiltradasEOrdenadas.map((tarefa) => (
+                        <motion.li
                         key={tarefa.id}
-                        tarefa={tarefa}
-                        dadosEdicao={dadosEdicao}
-                        alternarConclusao={tentarAlternarConclusao}
-                        iniciarEdicao={iniciarEdicao}
-                        tentarSalvarTarefa={tentarSalvarTarefa}
-                        cancelarEdicao={cancelarEdicao}
-                        tentarAlterarPrioridade={tentarAlterarPrioridade}
-                        apiErroTarefa={apiErroTarefa}
-                        errosCampos={errosCampos}
-                        setErrosCampos={setErrosCampos}
-                        modoSelecao={modoSelecao}
-                        selecionada={tarefasSelecionadas.includes(tarefa.id)}
-                        alternarSelecao={() => alternarSelecao(tarefa.id)}
-                        setTarefaParaExcluir={setTarefaParaExcluir}
-                        menuAbertoId={menuAbertoId}
-                        setMenuAbertoId={setMenuAbertoId}
-                        salvandoTarefa={salvandoTarefa}
-                        tarefaRecemCriada={tarefaRecemCriada}
-                        setTarefaRecemCriada={setTarefaRecemCriada}
-                    />
-                ))}
+                        layout
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ 
+                            opacity: 0,
+                            x: 200,
+                            width: "calc(100% - 200px)"
+                        }}
+                        transition={{ 
+                            duration: 0.26,
+                            layout: { duration: 0.4, ease: "easeInOut"}
+                        }}
+                        >
+                            <ItemTarefa
+                                key={tarefa.id}
+                                tarefa={tarefa}
+                                dadosEdicao={dadosEdicao}
+                                alternarConclusao={tentarAlternarConclusao}
+                                iniciarEdicao={iniciarEdicao}
+                                tentarSalvarTarefa={tentarSalvarTarefa}
+                                cancelarEdicao={cancelarEdicao}
+                                tentarAlterarPrioridade={tentarAlterarPrioridade}
+                                apiErroTarefa={apiErroTarefa}
+                                errosCampos={errosCampos}
+                                setErrosCampos={setErrosCampos}
+                                modoSelecao={modoSelecao}
+                                selecionada={tarefasSelecionadas.includes(tarefa.id)}
+                                alternarSelecao={() => alternarSelecao(tarefa.id)}
+                                setTarefaParaExcluir={setTarefaParaExcluir}
+                                menuAbertoId={menuAbertoId}
+                                setMenuAbertoId={setMenuAbertoId}
+                                salvandoTarefa={salvandoTarefa}
+                                tarefaRecemCriada={tarefaRecemCriada}
+                                setTarefaRecemCriada={setTarefaRecemCriada}
+                            />
+                        </motion.li>
+                    ))} 
+                </AnimatePresence>
+                
             </ul>
         </div> 
     )

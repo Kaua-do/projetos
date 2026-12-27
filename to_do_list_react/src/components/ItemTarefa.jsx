@@ -24,7 +24,7 @@ export function ItemTarefa({
     tarefaRecemCriada,
     setTarefaRecemCriada
 }) {
-
+    
     const {edicao, textoEdicao, setTextoEdicao} = dadosEdicao
 
     const inputEdicao = useRef(null)
@@ -75,7 +75,7 @@ export function ItemTarefa({
     }
         
     return (
-        <li id={estilos.tarefa} className={tarefaRecemCriada && tarefaRecemCriada === tarefa.id ? `${estilos.novatarefa} ${estilos.animacao}` : selecionada ? estilos.tarefamarcada : null} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
+        <li id={estilos.tarefa} className={selecionada ? estilos.tarefamarcada : ""} onClick={() => {modoSelecao ? alternarSelecao() : null}}>
             <div className={estilos.divcheckboxmenu}>
                 <input
                     id={estilos.checkbox}
