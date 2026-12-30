@@ -132,7 +132,7 @@ export function ItemTarefa({
                         className={`${estilos.titulo} ${errosCampos.titulo ? estilos.campoinvalidotarefa : ""}`}
                         ref={inputEdicao}
                         type="text"
-                        maxLength={20}
+                        maxLength={30}
                         value={textoEdicao}
                         onChange={evento => {
                             setTextoEdicao(evento.target.value)
@@ -163,7 +163,7 @@ export function ItemTarefa({
                             {errosCampos.titulo? <span className="erro">{errosCampos.titulo}</span> : null}
                         </div>
                         <div>
-                            {edicao.id === tarefa.id ? edicao.campo === "titulo" ? <span className={textoEdicao.length === 20 ? "erro" : estilos.contadortitulo}>{textoEdicao.length}/20</span> : null : null}
+                            {edicao.id === tarefa.id ? edicao.campo === "titulo" ? <span className={textoEdicao.length === 30 ? "erro" : estilos.contadortitulo}>{textoEdicao.length}/30</span> : null : null}
                         </div>
                     </div>
                 </div>

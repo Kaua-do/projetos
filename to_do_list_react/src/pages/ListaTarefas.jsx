@@ -203,7 +203,7 @@ function ListaTarefas({
             <ul id={estilos.lista}>
                 <AnimatePresence>
                     {tarefasFiltradasEOrdenadas.map((tarefa) => (
-                        <motion.li
+                        <motion.ul
                         key={tarefa.id}
                         layout
                         initial={{ opacity: 0 }}
@@ -214,7 +214,7 @@ function ListaTarefas({
                             width: "calc(100% - 200px)"
                         }}
                         transition={{ 
-                            duration: 0.26,
+                            duration: 0.20,
                             layout: { duration: 0.4, ease: "easeInOut"}
                         }}
                         >
@@ -240,7 +240,7 @@ function ListaTarefas({
                                 tarefaRecemCriada={tarefaRecemCriada}
                                 setTarefaRecemCriada={setTarefaRecemCriada}
                             />
-                        </motion.li>
+                        </motion.ul>
                     ))} 
                 </AnimatePresence>
                 

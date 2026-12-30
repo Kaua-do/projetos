@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef } from "react"
 import { UsuarioContext } from "./UsuarioContext"
-import { requisicaoAPI } from "../services/api"
+import {
+    requisicaoAPI,
+    configurarRenovacao
+} from "../services/api"
 
 export function UsuarioProvider({ children }) {
     const [usuario, setUsuario] = useState(null)
@@ -26,6 +29,29 @@ export function UsuarioProvider({ children }) {
         }
     })
 
+    const [refreshToken, setRefreshToken] = useState(() => {
+        const dados = localStorage.getItem("refresh_token")
+
+        if (!dados) {
+            return null
+        }
+
+        try {
+            const resposta = JSON.parse(dados)
+
+            if (resposta && typeof resposta === "string" && resposta.trim()) {
+                return resposta
+            } else {
+                localStorage.removeItem("refresh_token")
+                return null
+            }
+        } catch {
+            localStorage.removeItem("refresh_token")
+            return null
+        }
+    })
+
+
     const [carregandoSessao, setCarregandoSessao] = useState(true)
     const authController = useRef(null)
     const [avisoExpiracao, setAvisoExpiracao] = useState(false)
@@ -34,12 +60,58 @@ export function UsuarioProvider({ children }) {
     const sessaoRef = useRef(0)
 
     useEffect(() => {
+        configurarRenovacao(
+            refreshToken,
+
+            // Callback para atualizar os tokens
+            (novoAccessToken, novoRefreshToken) => {
+                setToken(novoAccessToken)
+                setRefreshToken(novoRefreshToken)
+                setSessaoExpirada(false)
+            },
+
+            // Callback caso a renovação falhe
+            () => {
+                sessaoRef.current++
+
+                authController.current?.abort()
+                authController.current = null
+
+                setUsuario(null)
+                setToken(null)
+                setRefreshToken(null)
+                setSessaoExpirada(true)
+
+                setCarregandoSessao(false)
+            }
+        )
+    }, [refreshToken])
+
+
+    useEffect(() => {
         if (token && typeof token === "string" && token.trim()) {
             localStorage.setItem("token", JSON.stringify(token))
         } else {
             localStorage.removeItem("token")
         }
     }, [token])
+
+
+    useEffect(() => {
+        if (
+            refreshToken &&
+            typeof refreshToken === "string" &&
+            refreshToken.trim()
+        ) {
+            localStorage.setItem(
+                "refresh_token",
+                JSON.stringify(refreshToken)
+            )
+        } else {
+            localStorage.removeItem("refresh_token")
+        }
+    }, [refreshToken])
+
 
     useEffect(() => {
         let ativo = true
@@ -106,7 +178,7 @@ export function UsuarioProvider({ children }) {
 
         if (tempoRestante === null) {
             setAvisoExpiracao(false)
-            Logout()
+            setSessaoExpirada(true)
             return
         }
 
@@ -123,7 +195,6 @@ export function UsuarioProvider({ children }) {
 
         const temporizadorExpiracao = setTimeout(() => {
             setSessaoExpirada(true)
-            Logout()
         }, tempoRestante)
 
         return () => {
@@ -190,6 +261,7 @@ export function UsuarioProvider({ children }) {
             }
 
             setToken(resposta.access_token)
+            setRefreshToken(resposta.refresh_token)
             setUsuario(dadosUsuario)
 
             setCarregandoSessao(false)
@@ -222,6 +294,7 @@ export function UsuarioProvider({ children }) {
 
         setUsuario(null)
         setToken(null)
+        setRefreshToken(null)
     }
 
     const [loginErro, setLoginErro] = useState("")
@@ -229,7 +302,7 @@ export function UsuarioProvider({ children }) {
     const [cadastroSucesso, setCadastroSucesso] = useState("")
 
     return (
-        <UsuarioContext.Provider value={{ usuario, setUsuario, Login, Logout, loginErro, setLoginErro, cadastroErro, setCadastroErro, CadastrarUsuario, cadastroSucesso, setCadastroSucesso, token, setToken, carregandoSessao, sessaoRef, avisoExpiracao, sessaoExpirada }}>
+        <UsuarioContext.Provider value={{ usuario, setUsuario, Login, Logout, loginErro, setLoginErro, cadastroErro, setCadastroErro, CadastrarUsuario, cadastroSucesso, setCadastroSucesso, token, setToken, carregandoSessao, sessaoRef, avisoExpiracao, sessaoExpirada, refreshToken, setRefreshToken }}>
             {children}
         </UsuarioContext.Provider>
     )

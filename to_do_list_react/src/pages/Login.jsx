@@ -248,7 +248,7 @@ export function PaginaLogin() {
                             </div>
                             <span style={{color: "var(--cor-primaria)"}}>Mostrar senha ? {mostrarSenha ? <FontAwesomeIcon icon={faEye} onClick={() => setMostrarSenha(false)} /> : <FontAwesomeIcon icon={faEyeSlash} onClick={() => setMostrarSenha(true)} />}</span>
                             <div className={estilos.diverro}>
-                                {loginErro? <p className={estilos.erro}>{loginErro}</p> : null}
+                                {loginErro? <p className="erro">{loginErro}</p> : null}
                             </div>
                             {sessaoExpirada && <p className="erro"><FontAwesomeIcon icon={faCircleExclamation} className={estilos.iconsessaoexpirada} />Sua sessão expirou. Faça login novamente.</p>}
                             <div className={estilos.botaoentrar}>

@@ -450,13 +450,13 @@ export function Inicio() {
                     }} onChange={(evento) => {
                         setTitulo(evento.target.value)
                         setErrosCampos(anterior => ({...anterior, titulo: ""}))
-                        }} type="text" id={estilos.titulocriacao} maxLength="20" placeholder="Título da tarefa"/>
+                        }} type="text" id={estilos.titulocriacao} maxLength="30" placeholder="Título da tarefa"/>
                     <div id={estilos.mensagenstitulocriacao}>
                         <div>
                             {errosCampos.titulo ? <p id={estilos.errotitulo} className="erro">{errosCampos.titulo}</p> : null}
                         </div>
                         <div>
-                            <p className={titulo.length === 20 ? "erro" : estilos.contadortitulo}>{titulo.length}/20</p>
+                            <p className={titulo.length === 30 ? "erro" : estilos.contadortitulo}>{titulo.length}/30</p>
                         </div>
                     </div>
                 </div>
@@ -681,7 +681,7 @@ export function Inicio() {
                         </div>
                     </div>
                 </div>
-                <div id={estilos.mostrarestadotarefa}><span>{tarefasFiltradasEOrdenadas.length < 1 ? "Nenhuma tarefa corresponde aos filtros." : null}</span></div>
+                <div id={estilos.mostrarestadotarefa}><span>{tarefasFiltradasEOrdenadas.length < 1 && tarefas.length > 0 ? "Nenhuma tarefa corresponde aos filtros." : null}</span></div>
                 <ListaTarefas
                     modoSelecao={modoSelecao}
                     tarefasSelecionadas={tarefasSelecionadas}
